@@ -1,0 +1,189 @@
+/* Conteneur principal pour la page d'ajout d'utilisateur */
+.register-wrapper {
+  height: 100vh; /* Hauteur de 100% de la fenêtre */
+  padding: 2rem; /* Espacement intérieur */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Police principale avec alternatives */
+}
+
+/* Formulaire pour ajouter un utilisateur */
+.register-form {
+  background-color: white; /* Fond blanc */
+  width: 1200px; /* Largeur fixe du formulaire */
+  margin-top: 45px; /* Marge supérieure pour la barre de navigation */
+  margin-left: 130px; /* Marge à gauche pour le centrage */
+  height: 88vh; /* Hauteur de 88% de la fenêtre */
+  padding: 2.5rem; /* Espacement intérieur */
+  border-radius: 10px; /* Bordures arrondies */
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); /* Ombre légère pour effet de profondeur */
+}
+
+/* Titre du formulaire */
+.register-title {
+  color: #007BFF; /* Couleur bleue pour le titre */
+  text-align: center; /* Texte centré */
+  margin-bottom: 30px; /* Marge inférieure pour espacer */
+  font-size: 24px; /* Taille de police pour le titre */
+  margin-top: -20px; /* Ajustement vertical */
+  position: relative; /* Positionnement relatif pour l'élément pseudo-after */
+  letter-spacing: -0.5px; /* Espacement léger entre les lettres */
+  text-shadow: 0 2px 4px rgba(0, 123, 255, 0.2); /* Ombre portée pour effet visuel */
+}
+
+/* Ligne décorative sous le titre */
+.register-title::after {
+  content: ''; /* Contenu vide pour l'élément pseudo */
+  display: block; /* Affichage en bloc */
+  width: 60px; /* Largeur de la ligne */
+  height: 3px; /* Hauteur de la ligne */
+  background: linear-gradient(to right, #007BFF, #00a8ff); /* Dégradé bleu */
+  margin: 10px auto 0; /* Centrage avec marge supérieure */
+  border-radius: 2px; /* Bordures légèrement arrondies */
+  box-shadow: 0 2px 5px rgba(0, 123, 255, 0.3); /* Ombre portée pour effet 3D */
+}
+
+/* Messages de succès et d'erreur */
+.register-success-message,
+.register-error-message {
+  padding: 1rem; /* Espacement intérieur */
+  border-radius: 6px; /* Bordures arrondies */
+  margin-bottom: 1.5rem; /* Marge inférieure pour espacer du formulaire */
+}
+
+/* Message de succès */
+.register-success-message {
+  background-color: #d4edda; /* Fond vert clair */
+  color: #155724; /* Texte vert foncé */
+}
+
+/* Message d'erreur */
+.register-error-message {
+  background-color: #f8d7da; /* Fond rose clair */
+  color: #721c24; /* Texte rouge foncé */
+}
+
+/* Groupe de champs pour organiser les inputs côte à côte */
+.fieldGroup12 {
+  display: flex; /* Affichage en flexbox */
+  gap: 1rem; /* Espacement entre les champs */
+  flex-wrap: wrap; /* Passage à la ligne si nécessaire */
+  margin-bottom: 1rem; /* Marge inférieure pour espacer */
+}
+
+/* Conteneur individuel pour chaque champ */
+.field12 {
+  flex: 1; /* Prend tout l'espace disponible */
+  display: flex; /* Affichage en flexbox */
+  flex-direction: column; /* Organisation en colonne */
+}
+
+/* Label pour le mot de passe */
+.register-labe-motdepasse {
+  font-weight: bold; /* Texte en gras */
+  margin-bottom: 0.5rem; /* Marge inférieure */
+  margin-top: 20px; /* Marge supérieure pour espacer */
+}
+
+/* Label générique pour les autres champs */
+.register-label {
+  font-weight: bold; /* Texte en gras */
+  margin-bottom: 0.5rem; /* Marge inférieure */
+}
+
+/* Style des champs de saisie et des menus déroulants */
+.register-input,
+.register-select {
+  padding: 0.75rem; /* Espacement intérieur */
+  border-radius: 5px; /* Bordures arrondies */
+  border: 1px solid #ccc; /* Bordure grise claire */
+  font-size: 1rem; /* Taille de police standard */
+  width: 100%; /* Largeur totale */
+}
+
+/* Style des champs en cas d'erreur */
+.register-input.input-error,
+.register-select.input-error {
+  border-color: #dc3545; /* Bordure rouge pour indiquer une erreur */
+}
+
+/* Texte des erreurs */
+.error-text {
+  color: #dc3545; /* Couleur rouge pour le texte d'erreur */
+  font-size: 0.875rem; /* Taille de police réduite */
+}
+
+/* Conteneur pour le champ de mot de passe avec icône de visibilité */
+.register-password-container {
+  position: relative; /* Positionnement relatif pour l'icône de visibilité */
+  display: flex; /* Affichage en flexbox */
+  align-items: center; /* Alignement vertical au centre */
+  margin-top: 3px; /* Marge supérieure légère */
+}
+
+/* Conteneur des boutons d'action */
+.form-actions {
+  display: flex; /* Affichage en flexbox */
+  justify-content: space-between; /* Espacement égal entre les boutons */
+  margin-top: 2rem; /* Marge supérieure pour espacer */
+}
+
+/* Style commun pour les boutons de soumission et d'annulation */
+.register-submit-button,
+.register-cancel-button {
+  padding: 0.75rem 1.5rem; /* Espacement intérieur */
+  border: none; /* Pas de bordure */
+  font-weight: bold; /* Texte en gras */
+  border-radius: 5px; /* Bordures arrondies */
+  cursor: pointer; /* Curseur en main */
+  width: 550px; /* Largeur fixe */
+  transition: background-color 0.3s ease; /* Animation fluide pour la couleur de fond */
+}
+
+/* Style du bouton de soumission */
+.register-submit-button {
+  width: 400px; /* Largeur fixe plus petite */
+  padding: 15px; /* Espacement intérieur */
+  border-radius: 12px; /* Bordures arrondies */
+  background: linear-gradient(135deg, #2196f3, #1976d2); /* Dégradé bleu */
+  color: white; /* Texte blanc */
+}
+
+/* Effet au survol du bouton de soumission */
+.register-submit-button:hover {
+  background: linear-gradient(135deg, #1976d2, #1565c0); /* Dégradé plus foncé */
+  transform: translateY(-2px); /* Déplacement vers le haut */
+  box-shadow: 0 7px 14px rgba(0, 0, 0, 0.15); /* Ombre portée */
+}
+
+/* Style du bouton d'annulation */
+.register-cancel-button {
+  width: 400px; /* Largeur fixe plus petite */
+  border-radius: 12px; /* Bordures arrondies */
+  background: linear-gradient(135deg, #b24a4a, #c84747); /* Dégradé rouge */
+  color: #ffffff; /* Texte blanc */
+}
+
+/* Effet au survol du bouton d'annulation */
+.register-cancel-button:hover {
+  background: linear-gradient(135deg, #d2a0a0, #ec8585); /* Dégradé plus clair */
+  transform: translateY(-2px); /* Déplacement vers le haut */
+  box-shadow: 0 7px 14px rgba(0, 0, 0, 0.15); /* Ombre portée */
+}
+
+/* Animation pour le spinner de chargement */
+.spinner {
+  display: inline-block; /* Affichage en ligne */
+  width: 18px; /* Largeur du spinner */
+  height: 18px; /* Hauteur du spinner */
+  border: 3px solid #fff; /* Bordure blanche */
+  border-radius: 50%; /* Forme circulaire */
+  border-top: 3px solid #007bff; /* Bordure supérieure bleue */
+  animation: spin 1s linear infinite; /* Animation de rotation continue */
+  margin-right: 8px; /* Marge à droite */
+}
+
+/* Définition de l'animation de rotation */
+@keyframes spin {
+  to {
+    transform: rotate(360deg); /* Rotation complète de 360 degrés */
+  }
+}

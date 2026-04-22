@@ -1,0 +1,169 @@
+/* Conteneur principal pour la page d'ajout d'incident */
+.incident-container {
+  min-height: 100vh; /* Hauteur minimale de 100% de la fenêtre */
+  padding: 2rem; /* Espacement intérieur de 2rem */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Police de caractère principale avec alternatives */
+}
+
+/* Formulaire pour ajouter un incident */
+.incident-form {
+  width: 1200px; /* Largeur fixe du formulaire */
+  background-color: white; /* Fond blanc */
+  margin-top: 70px; /* Marge supérieure pour laisser de l'espace pour la barre de navigation */
+  margin-left: 145px; /* Marge à gauche pour le centrage */
+  height: 80%; /* Hauteur de 80% du conteneur parent */
+  padding: 2rem; /* Espacement intérieur */
+  border-radius: 10px; /* Bordures arrondies */
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Ombre légère pour effet de profondeur */
+}
+
+/* Style des icônes utilisées dans les labels et boutons */
+.icon {
+  margin-right: 8px; /* Espacement à droite de l'icône */
+  color: #555; /* Couleur grise pour l'icône */
+  vertical-align: middle; /* Alignement vertical au centre */
+}
+
+/* Style des icônes dans les boutons */
+.button-icon {
+  margin-right: 8px; /* Espacement à droite de l'icône */
+  vertical-align: middle; /* Alignement vertical au centre */
+}
+
+/* Style des labels des champs du formulaire */
+.incident-label {
+  display: flex; /* Affichage en flexbox pour aligner l'icône et le texte */
+  align-items: center; /* Alignement vertical des éléments */
+  margin-bottom: 8px; /* Marge inférieure pour espacer du champ */
+  font-weight: 500; /* Poids de police moyen pour une bonne lisibilité */
+  color: #444; /* Couleur grise foncée pour le texte */
+}
+
+/* Message de succès pour l'ajout d'un incident */
+.incident-success-message {
+  background-color: #d4edda; /* Fond vert clair */
+  color: #155724; /* Texte vert foncé */
+  padding: 0.75rem; /* Espacement intérieur */
+  border-radius: 5px; /* Bordures arrondies */
+  margin-bottom: 1rem; /* Marge inférieure pour espacer du formulaire */
+}
+
+/* Message d'erreur pour les problèmes de validation */
+.incident-error-message {
+  background-color: #f8d7da; /* Fond rose clair */
+  color: #721c24; /* Texte rouge foncé */
+  padding: 0.75rem; /* Espacement intérieur */
+  border-radius: 5px; /* Bordures arrondies */
+  margin-bottom: 1rem; /* Marge inférieure pour espacer du formulaire */
+}
+
+/* Groupe de champs pour organiser les inputs côte à côte */
+.incident-field-group {
+  display: flex; /* Affichage en flexbox */
+  gap: 3rem; /* Espacement de 3rem entre les champs */
+  margin-bottom: 1rem; /* Marge inférieure pour espacer des autres éléments */
+}
+
+/* Conteneur individuel pour chaque champ */
+.incident-field {
+  flex: 1; /* Prend tout l'espace disponible */
+  display: flex; /* Affichage en flexbox */
+  flex-direction: column; /* Organisation en colonne */
+  margin-bottom: 1rem; /* Marge inférieure pour espacer */
+}
+
+/* Style des champs de saisie (input, select, textarea) */
+.incident-input,
+.incident-select,
+.incident-textarea {
+  padding: 0.75rem; /* Espacement intérieur */
+  border: 1px solid #ccc; /* Bordure grise claire */
+  border-radius: 5px; /* Bordures arrondies */
+  font-size: 1rem; /* Taille de police standard */
+}
+
+/* Style spécifique pour la zone de texte (textarea) */
+.incident-textarea {
+  resize: vertical; /* Redimensionnement vertical uniquement */
+  min-height: 100px; /* Hauteur minimale pour la zone de texte */
+}
+
+/* Conteneur des boutons d'action du formulaire */
+.incident-form-actions {
+  display: flex; /* Affichage en flexbox */
+  justify-content: space-between; /* Espacement égal entre les boutons */
+  margin-top: 1.5rem; /* Marge supérieure pour espacer du reste du formulaire */
+  gap: 1rem; /* Espacement entre les boutons */
+}
+
+/* Style commun pour les boutons de soumission et d'annulation */
+.incident-submit-button,
+.incident-cancel-button {
+  padding: 1rem 0.5rem; /* Espacement intérieur généreux */
+  border: none; /* Pas de bordure */
+  border-radius: 8px; /* Bordures arrondies */
+  font-weight: bold; /* Texte en gras */
+  cursor: pointer; /* Curseur en main */
+  transition: all 0.3s ease; /* Animation fluide pour toutes les propriétés */
+  font-size: 1rem; /* Taille de police augmentée */
+  width: 300px; /* Largeur fixe des boutons */
+  text-align: center; /* Texte centré */
+  display: flex; /* Affichage en flexbox pour aligner icône et texte */
+  align-items: center; /* Alignement vertical au centre */
+  justify-content: center; /* Alignement horizontal au centre */
+}
+
+/* Style du titre du formulaire */
+.incident-title {
+  color: #007BFF; /* Couleur bleue pour le titre */
+  text-align: center; /* Texte centré */
+  margin-bottom: 30px; /* Marge inférieure pour espacer */
+  font-size: 24px; /* Taille de police pour le titre */
+  margin-top: -20px; /* Ajustement vertical */
+  position: relative; /* Positionnement relatif pour l'élément pseudo-after */
+  letter-spacing: -0.5px; /* Espacement léger entre les lettres */
+  text-shadow: 0 2px 4px rgba(0, 123, 255, 0.2); /* Ombre portée pour effet visuel */
+}
+
+/* Ligne décorative sous le titre */
+.incident-title::after {
+  content: ''; /* Contenu vide pour l'élément pseudo */
+  display: block; /* Affichage en bloc */
+  width: 60px; /* Largeur de la ligne */
+  height: 3px; /* Hauteur de la ligne */
+  background: linear-gradient(to right, #007BFF, #00a8ff); /* Dégradé bleu */
+  margin: 10px auto 0; /* Centrage avec marge supérieure */
+  border-radius: 2px; /* Bordures légèrement arrondies */
+  box-shadow: 0 2px 5px rgba(0, 123, 255, 0.3); /* Ombre portée pour effet 3D */
+}
+
+/* Style du bouton de soumission */
+.incident-submit-button {
+  width: 400px; /* Largeur fixe plus grande */
+  padding: 15px; /* Espacement intérieur */
+  border-radius: 12px; /* Bordures arrondies */
+  background: linear-gradient(135deg, #2196f3, #1976d2); /* Dégradé bleu */
+  color: white; /* Texte blanc */
+}
+
+/* Effet au survol du bouton de soumission */
+.incident-submit-button:hover {
+  background: linear-gradient(135deg, #1976d2, #1565c0); /* Dégradé plus foncé */
+  transform: translateY(-2px); /* Déplacement vers le haut */
+  box-shadow: 0 7px 14px rgba(0, 0, 0, 0.15); /* Ombre portée */
+}
+
+/* Style du bouton d'annulation */
+.incident-cancel-button {
+  width: 400px; /* Largeur fixe plus grande */
+  background: linear-gradient(135deg, #b24a4a, #c84747); /* Dégradé rouge */
+  color: #ffffff; /* Texte blanc */
+  border-radius: 12px; /* Bordures arrondies */
+}
+
+/* Effet au survol du bouton d'annulation */
+.incident-cancel-button:hover {
+  background: linear-gradient(135deg, #d2a0a0, #ec8585); /* Dégradé plus clair */
+  transform: translateY(-2px); /* Déplacement vers le haut */
+  box-shadow: 0 7px 14px rgba(0, 0, 0, 0.15); /* Ombre portée */
+}

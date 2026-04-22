@@ -1,0 +1,401 @@
+/* Fond bleu cosmique amélioré */
+/* Style pour le conteneur principal de la page d'inscription, avec un effet de dégradé animé */
+.interstellar-registration-container {
+  background: linear-gradient(135deg, #007BFF, #0056b3, #0066cc, #004d99); /* Dégradé bleu cosmique avec plusieurs nuances */
+  background-size: 300% 300%; /* Taille du dégradé pour permettre l'animation */
+  animation: cosmicGradient 15s ease infinite; /* Animation fluide du dégradé sur 15 secondes */
+  min-height: 100vh; /* Hauteur minimale de 100% de la fenêtre */
+  display: flex;
+  justify-content: center; /* Centre horizontalement le contenu */
+  align-items: center; /* Centre verticalement le contenu */
+  padding: 20px; /* Espacement interne pour éviter le collage aux bords */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Polices modernes avec replis */
+  position: relative;
+  overflow: hidden; /* Cache tout contenu débordant */
+}
+
+/* Animation pour le dégradé cosmique */
+@keyframes cosmicGradient {
+  0% { background-position: 0% 50%; } /* Position initiale du dégradé */
+  50% { background-position: 100% 50%; } /* Déplacement vers la droite à mi-parcours */
+  100% { background-position: 0% 50%; } /* Retour à la position initiale */
+}
+
+/* Effet d'étoiles */
+/* Pseudo-élément pour créer un effet d'étoiles scintillantes en arrière-plan */
+.interstellar-registration-container::before {
+  content: ""; /* Contenu vide pour le pseudo-élément */
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0; /* Occupe tout l'espace du parent */
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.1) 0%, transparent 25%), /* Étoile en haut à gauche */
+    radial-gradient(circle at 80% 70%, rgba(255,255,255,0.1) 0%, transparent 25%); /* Étoile en bas à droite */
+  animation: twinkle 5s infinite alternate; /* Animation de scintillement sur 5 secondes */
+}
+
+/* Animation de scintillement pour les étoiles */
+@keyframes twinkle {
+  0% { opacity: 0.7; } /* Opacité réduite */
+  100% { opacity: 1; } /* Opacité maximale */
+}
+
+/* Carte du formulaire transformée */
+/* Style pour la carte du formulaire d'inscription avec effet de verre */
+.cosmic-registration-card {
+  background: rgba(255, 255, 255, 0.95); /* Fond blanc semi-transparent */
+  backdrop-filter: blur(10px); /* Effet de flou pour l'aspect verre */
+  border-radius: 10px; /* Bordures arrondies */
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.2), /* Ombre principale */
+    0 5px 15px rgba(0, 0, 0, 0.1); /* Ombre secondaire pour profondeur */
+  width: 80%; /* Largeur relative */
+  padding: 30px; /* Espacement interne */
+  margin-top: -15px; /* Décalage vers le haut */
+  height: 93vh; /* Hauteur presque complète de la fenêtre */
+  transform-style: preserve-3d; /* Conserve les transformations 3D */
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Transition fluide avec courbe d'accélération */
+  border: 1px solid rgba(255, 255, 255, 0.3); /* Bordure légère semi-transparente */
+  position: relative;
+  overflow: hidden; /* Cache les débordements */
+}
+
+/* Effet au survol de la carte */
+.cosmic-registration-card:hover {
+  transform: translateY(-5px); /* Déplacement vers le haut */
+  box-shadow: 
+    0 15px 35px rgba(0, 0, 0, 0.25), /* Ombre plus prononcée */
+    0 10px 20px rgba(0, 0, 0, 0.15); /* Ombre secondaire renforcée */
+}
+
+/* Effet de halo */
+/* Pseudo-élément pour effet d'ombre animée sous la carte */
+.cosmic-registration-card::after {
+  content: ''; /* Contenu vide */
+  position: absolute;
+  bottom: -10px; /* Position sous la carte */
+  left: 5%;
+  width: 90%; /* Largeur presque complète */
+  height: 20px; /* Hauteur de l'effet */
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.15) 0%, transparent 80%); /* Dégradé radial pour ombre */
+  z-index: -1; /* Derrière la carte */
+  filter: blur(5px); /* Flou pour effet doux */
+  animation: pulseGlow 3s infinite alternate; /* Animation de pulsation */
+}
+
+/* Animation pour l'effet de halo */
+@keyframes pulseGlow {
+  0% { opacity: 0.7; transform: scale(0.95); } /* Opacité réduite et légère contraction */
+  100% { opacity: 1; transform: scale(1); } /* Opacité maximale et taille normale */
+}
+
+/* Titre cosmique */
+/* Style pour le titre du formulaire */
+.quantum-registration-title {
+  color: #007BFF; /* Bleu principal */
+  text-align: center; /* Centrage du texte */
+  margin-bottom: 20px; /* Espacement en bas */
+  font-size: 24px; /* Taille de police moyenne */
+  position: relative;
+  letter-spacing: -0.5px; /* Légère réduction de l'espacement des lettres */
+  text-shadow: 0 2px 4px rgba(0, 123, 255, 0.2); /* Ombre textuelle subtile */
+}
+
+/* Ligne décorative sous le titre */
+.quantum-registration-title::after {
+  content: ''; /* Contenu vide */
+  display: block;
+  width: 60px; /* Largeur fixe */
+  height: 3px; /* Hauteur de la ligne */
+  background: linear-gradient(to right, #007BFF, #00a8ff); /* Dégradé bleu */
+  margin: 10px auto 0; /* Centrage avec espacement en haut */
+  border-radius: 2px; /* Bordures légèrement arrondies */
+  box-shadow: 0 2px 5px rgba(0, 123, 255, 0.3); /* Ombre subtile */
+}
+
+/* Groupes de champs améliorés */
+/* Style pour les groupes de champs disposés côte à côte */
+.stellar-input-group {
+  display: flex;
+  gap: 15px; /* Espacement entre les champs */
+  margin-bottom: 15px; /* Espacement en bas */
+}
+
+/* Style pour les conteneurs de champs dans le groupe */
+.stellar-input-group > div {
+  flex: 1; /* Prend l'espace disponible */
+  position: relative; /* Positionnement relatif pour les éléments enfants */
+}
+
+/* Champs de formulaire futuristes */
+/* Style pour chaque champ de saisie */
+.nebula-input-field {
+  margin-bottom: 15px; /* Espacement en bas */
+  position: relative; /* Positionnement relatif pour les éléments enfants */
+}
+
+/* Étiquettes des champs */
+.astro-label {
+  display: block;
+  margin-bottom: 5px; /* Espacement en bas */
+  color: #333; /* Gris foncé */
+  font-weight: 500; /* Police moyenne */
+  transition: all 0.3s ease; /* Transition fluide pour les interactions */
+}
+
+/* Style des champs de saisie */
+.cosmic-input {
+  width: 100%; /* Largeur complète */
+  padding: 12px 15px; /* Espacement interne */
+  border: 1px solid #ddd; /* Bordure grise claire */
+  border-radius: 5px; /* Bordures arrondies */
+  font-size: 16px; /* Taille de police standard */
+  transition: all 0.3s ease; /* Transition fluide */
+  background-color: #f8faff; /* Fond bleu très clair */
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05); /* Ombre interne subtile */
+}
+
+/* Style au focus des champs */
+.cosmic-input:focus {
+  border-color: #007BFF; /* Bordure bleue au focus */
+  outline: none; /* Suppression du contour par défaut */
+  box-shadow: 
+    0 0 0 3px rgba(0, 123, 255, 0.2), /* Halo bleu clair */
+    inset 0 1px 3px rgba(0, 0, 0, 0.05); /* Ombre interne */
+  background-color: white; /* Fond blanc */
+}
+
+/* Gestion des erreurs améliorée */
+/* Style pour les champs en erreur */
+.input-event-horizon-error {
+  border-color: #dc3545; /* Bordure rouge */
+  animation: inputErrorShake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97); /* Animation de secousse */
+}
+
+/* Animation de secousse pour les champs en erreur */
+@keyframes inputErrorShake {
+  0%, 100% { transform: translateX(0); } /* Position initiale et finale */
+  20%, 60% { transform: translateX(-5px); } /* Déplacement à gauche */
+  40%, 80% { transform: translateX(5px); } /* Déplacement à droite */
+}
+
+/* Texte d'erreur */
+.error-text {
+  color: #dc3545; /* Rouge */
+  font-size: 14px; /* Taille réduite */
+  display: inline-block;
+  margin-top: 5px; /* Espacement en haut */
+  animation: fadeIn 0.3s ease; /* Animation d'apparition */
+}
+
+/* Animation d'apparition pour le texte d'erreur */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); } /* Départ invisible avec décalage vers le haut */
+  to { opacity: 1; transform: translateY(0); } /* Apparition complète */
+}
+
+/* Message d'erreur global */
+.-error-message {
+  color: #dc3545; /* Rouge */
+  background-color: #f8d7da; /* Fond rouge clair */
+  padding: 12px; /* Espacement interne */
+  border-radius: 5px; /* Bordures arrondies */
+  margin-bottom: 15px; /* Espacement en bas */
+  text-align: center; /* Centrage */
+  border-left: 4px solid #dc3545; /* Bordure gauche rouge */
+  animation: slideIn 0.5s ease-out; /* Animation de glissement */
+}
+
+/* Animation de glissement pour les messages d'erreur */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-20px); } /* Départ invisible avec décalage vers le haut */
+  to { opacity: 1; transform: translateY(0); } /* Apparition complète */
+}
+
+/* Bouton de visibilité mot de passe amélioré */
+/* Conteneur pour le champ de mot de passe */
+.password-event-horizon {
+  position: relative; /* Positionnement relatif pour le bouton de bascule */
+}
+
+/* Bouton pour afficher/masquer le mot de passe */
+.password-cosmic-visibility-toggle {
+  position: absolute;
+  right: 12px; /* Position à droite du champ */
+  top: 50%; /* Centrage vertical */
+  transform: translateY(-50%); /* Ajustement précis du centrage */
+  background: none; /* Pas de fond */
+  border: none; /* Pas de bordure */
+  cursor: pointer; /* Curseur en main */
+  font-size: 18px; /* Taille de l'icône */
+  color: #666; /* Gris moyen */
+  transition: all 0.3s ease; /* Transition fluide */
+  padding: 5px; /* Espacement interne */
+  border-radius: 50%; /* Forme circulaire */
+  width: 30px; /* Taille fixe */
+  height: 30px;
+  display: flex;
+  align-items: center; /* Centrage vertical */
+  justify-content: center; /* Centrage horizontal */
+}
+
+/* Effet au survol du bouton de bascule */
+.password-cosmic-visibility-toggle:hover {
+  color: #007BFF; /* Bleu */
+  background-color: rgba(0, 123, 255, 0.1); /* Fond bleu clair */
+}
+
+/* Bouton de soumission cosmique */
+/* Style pour le bouton de soumission du formulaire */
+.cosmic-submit-button {
+  background: linear-gradient(135deg, #007BFF, #0066cc); /* Dégradé bleu */
+  color: white; /* Texte blanc */
+  border: none; /* Pas de bordure */
+  padding: 12px 20px; /* Espacement interne */
+  border-radius: 5px; /* Bordures arrondies */
+  font-size: 16px; /* Taille de police standard */
+  cursor: pointer; /* Curseur en main */
+  width: 100%; /* Largeur complète */
+  transition: all 0.4s ease; /* Transition fluide */
+  box-shadow: 
+    0 4px 15px rgba(0, 123, 255, 0.3), /* Ombre externe */
+    inset 0 1px 1px rgba(255, 255, 255, 0.2); /* Ombre interne pour effet brillant */
+  position: relative;
+  overflow: hidden; /* Cache les débordements */
+}
+
+/* Effet au survol du bouton */
+.cosmic-submit-button:hover {
+  background: linear-gradient(135deg, #0069d9, #005bbf); /* Dégradé bleu plus foncé */
+  transform: translateY(-2px); /* Déplacement vers le haut */
+  box-shadow: 
+    0 7px 20px rgba(0, 123, 255, 0.4), /* Ombre plus prononcée */
+    inset 0 1px 1px rgba(255, 255, 255, 0.2); /* Ombre interne inchangée */
+}
+
+/* Effet au clic du bouton */
+.cosmic-submit-button:active {
+  transform: translateY(1px); /* Déplacement vers le bas */
+}
+
+/* Style pour le bouton désactivé */
+.cosmic-submit-button:disabled {
+  background: #6c757d; /* Fond gris */
+  cursor: not-allowed; /* Curseur interdit */
+  transform: none; /* Pas de transformation */
+  box-shadow: none; /* Pas d'ombre */
+}
+
+/* Effet de vague sur le bouton */
+.cosmic-submit-button::after {
+  content: ''; /* Contenu vide */
+  position: absolute;
+  top: -50%;
+  left: -100%;
+  width: 200%;
+  height: 200%; /* Grande taille pour l'effet */
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 45%, /* Début transparent */
+    rgba(255, 255, 255, 0.2) 50%, /* Vague blanche */
+    rgba(255, 255, 255, 0) 55% /* Fin transparent */
+  );
+  transform: rotate(15deg); /* Rotation pour effet dynamique */
+  transition: all 0.7s ease; /* Transition fluide */
+}
+
+/* Déplacement de la vague au survol */
+.cosmic-submit-button:hover::after {
+  left: 100%; /* Déplacement complet vers la droite */
+}
+
+/* Lien de connexion amélioré */
+/* Style pour la section contenant le lien de redirection */
+.wormhole-redirect-section {
+  text-align: center; /* Centrage */
+  margin-top: 15px; /* Espacement en haut */
+  color: #666; /* Gris moyen */
+  position: relative;
+}
+
+/* Style pour le bouton de redirection (lien) */
+.hyperlink-login-button {
+  background: none; /* Pas de fond */
+  border: none; /* Pas de bordure */
+  color: #007BFF; /* Bleu */
+  cursor: pointer; /* Curseur en main */
+  padding: 0 5px; /* Espacement interne minimal */
+  font-weight: 500; /* Police moyenne */
+  transition: all 0.3s ease; /* Transition fluide */
+  position: relative;
+}
+
+/* Effet au survol du lien */
+.hyperlink-login-button:hover {
+  text-decoration: underline; /* Soulignement */
+  color: #0056b3; /* Bleu plus foncé */
+}
+
+/* Ligne décorative sous le lien */
+.hyperlink-login-button::after {
+  content: ''; /* Contenu vide */
+  position: absolute;
+  bottom: -2px; /* Position sous le texte */
+  left: 0;
+  width: 0; /* Largeur initiale nulle */
+  height: 2px; /* Hauteur de la ligne */
+  background: #007BFF; /* Bleu */
+  transition: width 0.3s ease; /* Transition fluide pour l'élargissement */
+}
+
+/* Élargissement de la ligne au survol */
+.hyperlink-login-button:hover::after {
+  width: 100%; /* Largeur complète */
+}
+
+/* Message de succès animé */
+/* Style pour les messages de succès */
+.quantum-success-message {
+  text-align: center; /* Centrage */
+  color: #28a745; /* Vert */
+  padding: 20px; /* Espacement interne */
+  background-color: #d4edda; /* Fond vert clair */
+  border-radius: 5px; /* Bordures arrondies */
+  border-left: 4px solid #28a745; /* Bordure gauche verte */
+  animation: fadeInUp 0.5s ease-out; /* Animation d'apparition montante */
+}
+
+/* Animation d'apparition montante */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); } /* Départ invisible avec décalage vers le bas */
+  to { opacity: 1; transform: translateY(0); } /* Apparition complète */
+}
+
+/* Animation de chargement améliorée */
+/* Style pour l'indicateur de chargement */
+.quantum-spinner {
+  display: inline-block;
+  width: 16px; /* Taille réduite */
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3); /* Bordure semi-transparente */
+  border-radius: 50%; /* Forme circulaire */
+  border-top-color: white; /* Bordure supérieure blanche */
+  animation: spin 1s ease-in-out infinite; /* Animation de rotation */
+  margin-right: 8px; /* Espacement à droite */
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.3); /* Ombre subtile */
+}
+
+/* Responsive */
+/* Styles pour les écrans jusqu'à 768px */
+@media (max-width: 768px) {
+  .stellar-input-group {
+    flex-direction: column; /* Passage en colonne pour les groupes de champs */
+    gap: 0; /* Suppression de l'espacement entre les champs */
+  }
+  
+  .cosmic-registration-card {
+    padding: 25px 20px; /* Réduction de l'espacement interne */
+  }
+}

@@ -1,0 +1,45 @@
+/* Styles pour les notifications d'alerte */
+.notification-alert {
+  position: fixed; /* Position fixe en haut à droite */
+  top: 80px; /* Position sous la barre de navigation */
+  right: 20px; /* Marge à droite */
+  background-color: #28a745; /* Fond vert pour indiquer un succès */
+  color: #ffffff; /* Texte blanc */
+  padding: 16px 24px; /* Espacement interne */
+  border-radius: 8px; /* Coins arrondis */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Ombre légère */
+  z-index: 2000; /* Priorité d'affichage élevée */
+  min-width: 250px; /* Largeur minimale */
+  max-width: 400px; /* Largeur maximale */
+  display: flex; /* Disposition flexible */
+  align-items: center; /* Centrage vertical */
+  justify-content: space-between; /* Espace entre les éléments */
+  transition: opacity 0.3s ease, transform 0.3s ease; /* Animation fluide */
+  transform: translateY(0); /* Position initiale */
+  opacity: 1; /* Visible */
+}
+
+.notification-alert:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2); /* Ombre plus prononcée au survol */
+}
+
+/* Contenu de la notification */
+.notification-content {
+  display: flex; /* Disposition en ligne */
+  align-items: center; /* Centrage vertical */
+  justify-content: space-between; /* Espace entre les éléments */
+  width: 100%; /* Prend toute la largeur */
+  gap: 12px; /* Espacement entre les éléments */
+}
+
+/* Texte principal de la notification */
+.notification-content span {
+  font-size: 1rem; /* Taille de police */
+  font-weight: 500; /* Texte en gras */
+}
+
+/* Horodatage de la notification */
+.notification-timestamp {
+  font-size: 0.85rem; /* Taille de police réduite */
+  font-weight: 400; /* Texte normal */
+}

@@ -1,0 +1,558 @@
+/* Variables CSS pour réutilisation des couleurs */
+:root {
+  --primary-color: #4361ee; /* Couleur principale (bleu) */
+  --primary-light: #4895ef; /* Bleu clair pour survol ou focus */
+  --secondary-color: #3f37c9; /* Couleur secondaire */
+  --dark-color: #1a1a2e; /* Couleur sombre pour texte ou fonds */
+  --light-color: #f8f9fa; /* Couleur claire pour fonds */
+  --success-color: #4cc9f0; /* Couleur pour actions réussies */
+  --danger-color: #f72585; /* Couleur pour actions dangereuses (ex. suppression) */
+  --warning-color: #f8961e; /* Couleur pour avertissements */
+  --info-color: #43aa8b; /* Couleur pour informations */
+  --gray-color: #adb5bd; /* Gris pour éléments secondaires */
+  --dark-gray: #495057; /* Gris foncé */
+  --online-color: #38b000; /* Vert pour statut en ligne */
+  --offline-color: #6c757d; /* Gris pour statut hors ligne */
+  --unread-badge: #ff006e; /* Rose pour badge de message non lu */
+  --chat-bg: #f1faee; /* Fond clair pour zone de conversation */
+  --sent-message-bg: #e0fbfc; /* Fond pour messages envoyés */
+  --received-message-bg: #ffffff; /* Fond pour messages reçus */
+}
+
+/* Reset et styles de base pour le conteneur principal */
+.chat-module__container {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Police principale */
+  height: 89vh; /* Hauteur relative à la fenêtre */
+  margin-top: 74px; /* Espace pour la barre de navigation */
+  display: flex; /* Disposition en colonne */
+  flex-direction: column; /* Alignement vertical */
+  background-color: var(--light-color); /* Fond clair */
+}
+
+/* Styles pour les notifications */
+.notification-module__container {
+  position: fixed; /* Position fixe en haut à droite */
+  top: 20px; /* Marge supérieure */
+  right: 20px; /* Marge à droite */
+  z-index: 1000; /* Priorité d'affichage élevée */
+}
+
+.notification-module__item {
+  background-color: var(--primary-color); /* Fond bleu */
+  color: white; /* Texte blanc */
+  padding: 15px; /* Espacement interne */
+  margin-bottom: 10px; /* Espacement entre notifications */
+  border-radius: 8px; /* Coins arrondis */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Ombre légère */
+  max-width: 300px; /* Largeur maximale */
+  animation: slideIn 0.3s ease-out; /* Animation d'apparition */
+}
+
+.notification-module__header {
+  font-weight: bold; /* Texte en gras */
+  margin-bottom: 5px; /* Espacement sous le titre */
+}
+
+.notification-module__content {
+  font-size: 0.9rem; /* Taille de police réduite */
+}
+
+/* Animation pour l'apparition des notifications */
+@keyframes slideIn {
+  from {
+    transform: translateX(100%); /* Départ : hors écran à droite */
+    opacity: 0; /* Invisible */
+  }
+  to {
+    transform: translateX(0); /* Arrivée : en place */
+    opacity: 1; /* Visible */
+  }
+}
+
+/* Disposition principale de la page */
+.chat-module__layout {
+  display: flex; /* Disposition en ligne */
+  flex: 1; /* Prend tout l'espace disponible */
+  overflow: hidden; /* Masque les débordements */
+}
+
+/* Panneau des contacts */
+.contacts-panel__container {
+  width: 350px; /* Largeur fixe */
+  background-color: white; /* Fond blanc */
+  border-right: 1px solid #e9ecef; /* Bordure à droite */
+  display: flex; /* Disposition en colonne */
+  flex-direction: column; /* Alignement vertical */
+  overflow: hidden; /* Masque les débordements */
+}
+
+.contacts-panel__header {
+  padding: 15px 20px; /* Espacement interne */
+  background-color: var(--primary-color); /* Fond bleu */
+  color: white; /* Texte blanc */
+  font-size: 1.2rem; /* Taille de police */
+  font-weight: bold; /* Texte en gras */
+}
+
+/* Module de recherche */
+.search-module__container {
+  display: flex; /* Disposition en ligne */
+  padding: 15px; /* Espacement interne */
+  border-bottom: 1px solid #e9ecef; /* Bordure inférieure */
+}
+
+.search-module__input {
+  flex: 1; /* Prend l'espace disponible */
+  padding: 10px 15px; /* Espacement interne */
+  border: 1px solid #e9ecef; /* Bordure légère */
+  border-radius: 20px 0 0 20px; /* Coins arrondis à gauche */
+  outline: none; /* Supprime le contour par défaut */
+  font-size: 0.9rem; /* Taille de police */
+}
+
+.search-module__input:focus {
+  border-color: var(--primary-light); /* Bordure bleu clair au focus */
+}
+
+.search-module__button {
+  padding: 10px 15px; /* Espacement interne */
+  background-color: var(--primary-color); /* Fond bleu */
+  color: white; /* Texte blanc */
+  border: none; /* Pas de bordure */
+  border-radius: 0 20px 20px 0; /* Coins arrondis à droite */
+  cursor: pointer; /* Curseur en main */
+  transition: background-color 0.2s; /* Animation fluide */
+}
+
+.search-module__button:hover {
+  background-color: var(--primary-light); /* Couleur au survol */
+}
+
+/* Liste des contacts */
+.contacts-list__container {
+  flex: 1; /* Prend l'espace disponible */
+  overflow-y: auto; /* Défilement vertical */
+  position: relative; /* Positionnement relatif */
+}
+
+.contact-item__container {
+  display: flex; /* Disposition en ligne */
+  padding: 15px; /* Espacement interne */
+  border-bottom: 1px solid #e9ecef; /* Bordure inférieure */
+  cursor: pointer; /* Curseur en main */
+  transition: background-color 0.2s; /* Animation fluide */
+  position: relative; /* Positionnement relatif */
+}
+
+.contact-item__container:hover {
+  background-color: #f8f9fa; /* Fond clair au survol */
+}
+
+.contact-item__container--active {
+  background-color: #e9ecef; /* Fond pour contact actif */
+}
+
+.contact-item__avatar {
+  width: 40px; /* Largeur de l'avatar */
+  height: 40px; /* Hauteur de l'avatar */
+  border-radius: 50%; /* Forme circulaire */
+  background-color: var(--primary-color); /* Fond bleu */
+  color: white; /* Texte blanc */
+  display: flex; /* Centrage du contenu */
+  align-items: center; /* Centrage vertical */
+  justify-content: center; /* Centrage horizontal */
+  font-weight: bold; /* Texte en gras */
+  margin-right: 15px; /* Espacement à droite */
+  position: relative; /* Positionnement relatif */
+}
+
+.online-badge {
+  position: absolute; /* Positionnement absolu */
+  bottom: 0; /* En bas de l'avatar */
+  right: 0; /* À droite de l'avatar */
+  width: 10px; /* Largeur du badge */
+  height: 10px; /* Hauteur du badge */
+  background-color: var(--online-color); /* Vert pour en ligne */
+  border-radius: 50%; /* Forme circulaire */
+  border: 2px solid white; /* Bordure blanche */
+}
+
+.contact-item__info {
+  flex: 1; /* Prend l'espace disponible */
+  min-width: 0; /* Évite le débordement */
+}
+
+.contact-item__name {
+  margin: 0; /* Supprime la marge */
+  font-size: 1rem; /* Taille de police */
+  color: var(--dark-color); /* Couleur sombre */
+  white-space: nowrap; /* Pas de retour à la ligne */
+  overflow: hidden; /* Masque le texte débordant */
+  text-overflow: ellipsis; /* Affiche des points de suspension */
+  display: flex; /* Disposition en ligne */
+  align-items: center; /* Centrage vertical */
+}
+
+.unread-badge {
+  display: inline-block; /* Affiche comme bloc en ligne */
+  width: 8px; /* Largeur du badge */
+  height: 8px; /* Hauteur du badge */
+  background-color: var(--unread-badge); /* Rose pour non lu */
+  border-radius: 50%; /* Forme circulaire */
+  margin-left: 5px; /* Espacement à gauche */
+}
+
+.contact-item__email {
+  margin: 2px 0; /* Marges verticales */
+  font-size: 0.8rem; /* Taille de police réduite */
+  color: var(--gray-color); /* Couleur grise */
+  white-space: nowrap; /* Pas de retour à la ligne */
+  overflow: hidden; /* Masque le texte débordant */
+  text-overflow: ellipsis; /* Affiche des points de suspension */
+}
+
+.contact-item__status {
+  margin: 0; /* Supprime la marge */
+  font-size: 0.75rem; /* Taille de police réduite */
+}
+
+.online-status {
+  color: var(--online-color); /* Vert pour en ligne */
+}
+
+.offline-status {
+  color: var(--offline-color); /* Gris pour hors ligne */
+}
+
+.contact-item__timestamp {
+  font-size: 0.7rem; /* Taille de police réduite */
+  color: var(--gray-color); /* Couleur grise */
+  white-space: nowrap; /* Pas de retour à la ligne */
+  margin-left: 10px; /* Espacement à gauche */
+}
+
+/* Résultats de recherche */
+.search-results__container {
+  position: absolute; /* Positionnement absolu */
+  top: 0; left: 0; right: 0; bottom: 0; /* Couvre tout le conteneur */
+  background-color: white; /* Fond blanc */
+  z-index: 10; /* Priorité d'affichage */
+  padding: 15px; /* Espacement interne */
+  overflow-y: auto; /* Défilement vertical */
+  transform: translateX(100%); /* Hors écran à droite */
+  transition: transform 0.3s ease; /* Animation fluide */
+}
+
+.search-results__container--visible {
+  transform: translateX(0); /* Visible à l'écran */
+}
+
+.search-results__title {
+  margin: 0 0 15px 0; /* Marge inférieure */
+  font-size: 0.9rem; /* Taille de police */
+  color: var(--dark-gray); /* Gris foncé */
+  font-weight: normal; /* Pas de gras */
+}
+
+.search-results__empty {
+  text-align: center; /* Centrage du texte */
+  padding: 30px; /* Espacement interne */
+  color: var(--gray-color); /* Couleur grise */
+  font-size: 0.9rem; /* Taille de police */
+}
+
+/* Indicateur de chargement */
+.loading-indicator__container {
+  display: flex; /* Disposition en colonne */
+  flex-direction: column; /* Alignement vertical */
+  align-items: center; /* Centrage horizontal */
+  justify-content: center; /* Centrage vertical */
+  padding: 30px; /* Espacement interne */
+  color: var(--gray-color); /* Couleur grise */
+  font-size: 0.9rem; /* Taille de police */
+}
+
+.loading-indicator__spinner {
+  width: 30px; /* Largeur du spinner */
+  height: 30px; /* Hauteur du spinner */
+  border: 3px solid #f3f3f3; /* Bordure claire */
+  border-top: 3px solid var(--primary-color); /* Bordure bleue en haut */
+  border-radius: 50%; /* Forme circulaire */
+  animation: spin 1s linear infinite; /* Animation de rotation */
+  margin-bottom: 10px; /* Espacement sous le spinner */
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); } /* Début de la rotation */
+  100% { transform: rotate(360deg); } /* Fin de la rotation */
+}
+
+/* Panneau de conversation */
+.conversation-panel__container {
+  flex: 1; /* Prend l'espace disponible */
+  display: flex; /* Disposition en colonne */
+  flex-direction: column; /* Alignement vertical */
+  background-color: var(--chat-bg); /* Fond clair */
+}
+
+/* En-tête de conversation */
+.conversation-header__container {
+  display: flex; /* Disposition en ligne */
+  align-items: center; /* Centrage vertical */
+  padding: 15px 20px; /* Espacement interne */
+  background-color: white; /* Fond blanc */
+  border-bottom: 1px solid #e9ecef; /* Bordure inférieure */
+}
+
+.conversation-header__avatar {
+  width: 40px; /* Largeur de l'avatar */
+  height: 40px; /* Hauteur de l'avatar */
+  border-radius: 50%; /* Forme circulaire */
+  background-color: var(--primary-color); /* Fond bleu */
+  color: white; /* Texte blanc */
+  display: flex; /* Centrage du contenu */
+  align-items: center; /* Centrage vertical */
+  justify-content: center; /* Centrage horizontal */
+  font-weight: bold; /* Texte en gras */
+  margin-right: 15px; /* Espacement à droite */
+  position: relative; /* Positionnement relatif */
+}
+
+.conversation-header__info {
+  flex: 1; /* Prend l'espace disponible */
+}
+
+.conversation-header__title {
+  margin: 0; /* Supprime la marge */
+  font-size: 1rem; /* Taille de police */
+  color: var(--dark-color); /* Couleur sombre */
+}
+
+.conversation-header__status {
+  margin: 3px 0 0 0; /* Marge supérieure */
+  font-size: 0.8rem; /* Taille de police réduite */
+  color: var(--gray-color); /* Couleur grise */
+}
+
+.typing-status {
+  color: var(--primary-color); /* Bleu pour statut de saisie */
+  font-style: italic; /* Texte en italique */
+  margin-left: 10px; /* Espacement à gauche */
+}
+
+.conversation-header__actions {
+  margin-left: 15px; /* Espacement à gauche */
+}
+
+.conversation-header__button {
+  background: none; /* Pas de fond */
+  border: none; /* Pas de bordure */
+  color: var(--gray-color); /* Couleur grise */
+  cursor: pointer; /* Curseur en main */
+  font-size: 1rem; /* Taille de police */
+  transition: color 0.2s; /* Animation de couleur */
+}
+
+.conversation-header__button:hover {
+  color: var(--danger-color); /* Couleur rouge au survol */
+}
+
+/* Liste des messages */
+.messages-list__container {
+  flex: 1; /* Prend l'espace disponible */
+  padding: 20px; /* Espacement interne */
+  overflow-y: auto; /* Défilement vertical */
+  background-color: var(--chat-bg); /* Fond clair */
+  display: flex; /* Disposition en colonne */
+  flex-direction: column; /* Alignement vertical */
+}
+
+.message-item__container {
+  max-width: 70%; /* Largeur maximale */
+  margin-bottom: 15px; /* Espacement sous le message */
+  padding: 10px 15px; /* Espacement interne */
+  border-radius: 18px; /* Coins arrondis */
+  position: relative; /* Positionnement relatif */
+  word-wrap: break-word; /* Césure des mots */
+}
+
+.message-item__container--sent {
+  align-self: flex-end; /* Alignement à droite */
+  background-color: var(--sent-message-bg); /* Fond pour messages envoyés */
+  border-bottom-right-radius: 0; /* Pas de coin arrondi en bas à droite */
+  color: var(--dark-color); /* Couleur sombre */
+}
+
+.message-item__container--received {
+  align-self: flex-start; /* Alignement à gauche */
+  background-color: var(--received-message-bg); /* Fond pour messages reçus */
+  border-bottom-left-radius: 0; /* Pas de coin arrondi en bas à gauche */
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1); /* Ombre légère */
+}
+
+.message-item__container--deleted {
+  background-color: #f8f9fa; /* Fond clair pour message supprimé */
+  color: var(--gray-color); /* Couleur grise */
+  font-style: italic; /* Texte en italique */
+}
+
+.message-item__content {
+  margin-bottom: 5px; /* Espacement sous le contenu */
+}
+
+.message-item__actions {
+  position: absolute; /* Positionnement absolu */
+  top: 5px; /* Distance du haut */
+  right: 5px; /* Distance de la droite */
+  opacity: 0; /* Invisible par défaut */
+  transition: opacity 0.2s; /* Animation fluide */
+}
+
+.message-item__container:hover .message-item__actions {
+  opacity: 1; /* Visible au survol */
+}
+
+.message-item__delete-button {
+  background: none; /* Pas de fond */
+  border: none; /* Pas de bordure */
+  color: var(--gray-color); /* Couleur grise */
+  cursor: pointer; /* Curseur en main */
+  font-size: 0.8rem; /* Taille de police réduite */
+  padding: 2px 5px; /* Espacement interne */
+}
+
+.message-item__delete-button:hover {
+  color: var(--danger-color); /* Couleur rouge au survol */
+}
+
+.message-item__meta {
+  display: flex; /* Disposition en ligne */
+  justify-content: space-between; /* Espace entre les éléments */
+  align-items: center; /* Centrage vertical */
+  font-size: 0.7rem; /* Taille de police réduite */
+  color: var(--gray-color); /* Couleur grise */
+}
+
+.message-item__timestamp {
+  margin-right: 5px; /* Espacement à droite */
+}
+
+.message-item__status {
+  font-size: 0.8rem; /* Taille de police */
+}
+
+/* Zone d'entrée du message */
+.message-input__container {
+  display: flex; /* Disposition en ligne */
+  padding: 15px; /* Espacement interne */
+  background-color: white; /* Fond blanc */
+  border-top: 1px solid #e9ecef; /* Bordure supérieure */
+}
+
+.message-input__field {
+  flex: 1; /* Prend l'espace disponible */
+  padding: 12px 15px; /* Espacement interne */
+  border: 1px solid #e9ecef; /* Bordure légère */
+  border-radius: 25px; /* Coins arrondis */
+  outline: none; /* Supprime le contour par défaut */
+  font-size: 0.9rem; /* Taille de police */
+  margin-right: 10px; /* Espacement à droite */
+}
+
+.message-input__field:focus {
+  border-color: var(--primary-light); /* Bordure bleu clair au focus */
+}
+
+.message-input__send-button {
+  padding: 0 20px; /* Espacement interne */
+  background-color: var(--primary-color); /* Fond bleu */
+  color: white; /* Texte blanc */
+  border: none; /* Pas de bordure */
+  border-radius: 25px; /* Coins arrondis */
+  cursor: pointer; /* Curseur en main */
+  transition: background-color 0.2s; /* Animation fluide */
+  font-size: 0.9rem; /* Taille de police */
+  display: flex; /* Disposition en ligne */
+  align-items: center; /* Centrage vertical */
+}
+
+.message-input__send-button:hover:not(:disabled) {
+  background-color: var(--primary-light); /* Couleur au survol */
+}
+
+.message-input__send-button:disabled {
+  background-color: var(--gray-color); /* Couleur pour bouton désactivé */
+  cursor: not-allowed; /* Curseur interdit */
+}
+
+/* Aucune conversation sélectionnée */
+.no-conversation__container {
+  display: flex; /* Disposition en colonne */
+  flex-direction: column; /* Alignement vertical */
+  align-items: center; /* Centrage horizontal */
+  justify-content: center; /* Centrage vertical */
+  height: 100%; /* Prend toute la hauteur */
+  padding: 20px; /* Espacement interne */
+  text-align: center; /* Centrage du texte */
+  color: var(--gray-color); /* Couleur grise */
+}
+
+.no-conversation__icon {
+  font-size: 3rem; /* Grande taille pour l'icône */
+  margin-bottom: 20px; /* Espacement sous l'icône */
+  color: #e9ecef; /* Couleur claire */
+}
+
+.no-conversation__title {
+  margin: 0 0 10px 0; /* Marge inférieure */
+  font-size: 1.2rem; /* Taille de police */
+  color: var(--dark-gray); /* Gris foncé */
+}
+
+.no-conversation__description {
+  margin: 0; /* Supprime la marge */
+  font-size: 0.9rem; /* Taille de police */
+  max-width: 400px; /* Largeur maximale */
+}
+
+/* Message d'erreur */
+.error-message__container {
+  padding: 10px 15px; /* Espacement interne */
+  background-color: var(--danger-color); /* Fond rouge */
+  color: white; /* Texte blanc */
+  border-radius: 5px; /* Coins arrondis */
+  margin: 10px; /* Marges externes */
+  font-size: 0.9rem; /* Taille de police */
+  text-align: center; /* Centrage du texte */
+  animation: fadeIn 0.3s ease-out; /* Animation d'apparition */
+}
+
+/* Animation d'apparition pour les messages d'erreur */
+@keyframes fadeIn {
+  from {
+    opacity: 0; /* Invisible */
+    transform: translateY(10px); /* Décalé vers le bas */
+  }
+  to {
+    opacity: 1; /* Visible */
+    transform: translateY(0); /* En place */
+  }
+}
+
+/* Responsive : ajustements pour écrans plus petits */
+@media (max-width: 768px) {
+  .chat-module__layout {
+    flex-direction: column; /* Disposition en colonne */
+  }
+ 
+  .contacts-panel__container {
+    width: 100%; /* Prend toute la largeur */
+    height: 40vh; /* Hauteur réduite */
+    border-right: none; /* Pas de bordure à droite */
+    border-bottom: 1px solid #e9ecef; /* Bordure inférieure */
+  }
+ 
+  .message-item__container {
+    max-width: 85%; /* Largeur maximale augmentée */
+  }
+}

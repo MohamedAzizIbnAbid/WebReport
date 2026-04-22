@@ -1,0 +1,799 @@
+/* Variables CSS */
+/* Définition des variables CSS pour centraliser les couleurs, ombres, transitions et autres propriétés réutilisables */
+:root {
+  --primary-color: #003366; /* Couleur principale : bleu foncé utilisé pour les éléments clés (ex : bordures, fonds) */
+  --secondary-color: #005b9f; /* Couleur secondaire : bleu moyen pour des éléments secondaires */
+  --accent-color: #ff6600; /* Couleur d'accentuation : orange pour attirer l'attention sur des boutons ou actions */
+  --light-color: #f8f9fa; /* Couleur claire pour les fonds ou contrastes */
+  --dark-color: #212529; /* Couleur sombre pour le footer ou textes contrastés */
+  --text-color: #333333; /* Couleur principale du texte */
+  --text-light: #6c757d; /* Couleur pour les textes secondaires ou moins importants */
+  --white: #ffffff; /* Couleur blanche pour les textes ou fonds */
+  --success-color: #28a745; /* Couleur verte pour indiquer un succès */
+  --warning-color: #ffc107; /* Couleur jaune pour les avertissements */
+  --danger-color: #dc3545; /* Couleur rouge pour les erreurs ou alertes */
+  --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Ombre portée pour les éléments comme les cartes */
+  --transition: all 0.3s ease; /* Transition fluide pour les animations (0.3s avec courbe d'accélération naturelle) */
+  --border-radius: 8px; /* Rayon de bordure pour les éléments arrondis */
+}
+
+/* Reset et styles de base */
+/* Réinitialisation des marges, paddings et définition de la boîte de dimensionnement */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Assure que padding et bordures sont inclus dans la taille totale des éléments */
+  font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif; /* Polices par défaut, avec replis */
+}
+
+/* Comportement de défilement fluide pour les ancres */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Style de base pour le corps de la page */
+body {
+  background-color: #005b9f; /* Fond bleu moyen (couleur secondaire) */
+  color: var(--text-color); /* Couleur du texte principal */
+  line-height: 1.6; /* Hauteur de ligne pour une meilleure lisibilité */
+}
+
+/* Structure principale */
+/* Conteneur principal de l'application, en colonne, occupant toute la hauteur de la fenêtre */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Hauteur minimale de 100% de la fenêtre */
+}
+
+/* Conteneur du contenu principal, avec espace pour la barre de navigation fixe */
+.content-container {
+  flex: 1; /* Prend tout l'espace disponible */
+  padding-top: 80px; /* Espace pour la navbar fixe */
+}
+
+/* Section Hero */
+/* Style pour la section principale (hero) avec fond d'image et superposition */
+.hero-section {
+  position: relative;
+  padding: 5rem 2rem; /* Espacement interne généreux */
+  background-size: cover; /* L'image de fond couvre toute la section */
+  background-position: center; /* Centre l'image de fond */
+  background-repeat: no-repeat; /* Empêche la répétition de l'image */
+  color: var(--white); /* Texte blanc pour contraste avec le fond */
+  overflow: hidden; /* Cache tout contenu débordant */
+}
+
+/* Conteneur pour le contenu de la section hero */
+.hero-content1 {
+  display: flex;
+  justify-content: space-between; /* Espace les éléments horizontalement */
+  align-items: center; /* Centre verticalement les éléments */
+  max-width: 1200px; /* Largeur maximale pour le contenu */
+  margin: 0 auto; /* Centre horizontalement */
+  position: relative;
+  z-index: 2; /* Place le contenu au-dessus du fond */
+}
+
+/* Conteneur pour le texte principal de la section hero */
+.hero-text {
+  flex: 1; /* Prend l'espace disponible */
+  width: 700px; /* Largeur maximale du texte */
+  padding-right: 2rem; /* Espacement à droite */
+  animation: fadeInUp 0.8s ease-out; /* Animation d'apparition montante */
+}
+
+/* Titre principal de la section hero */
+.hero-title {
+  font-size: 2.4rem; /* Grande taille de police */
+  font-weight: 700; /* Police grasse */
+  margin-bottom: 1rem; /* Espacement en bas */
+  line-height: 1.2; /* Hauteur de ligne ajustée */
+}
+
+/* Style pour le nom d'utilisateur dans le titre */
+.hero-title .user-name {
+  color: var(--accent-color); /* Orange pour mettre en évidence */
+  font-weight: 800; /* Plus gras pour accentuation */
+}
+
+/* Sous-titre de la section hero */
+.hero-subtitle {
+  font-size: 1.5rem; /* Taille moyenne */
+  font-weight: 300; /* Police légère */
+  margin-bottom: 1.5rem; /* Espacement en bas */
+  opacity: 0.9; /* Légère transparence */
+}
+
+/* Description dans la section hero */
+.hero-description {
+  font-size: 1.1rem; /* Taille de police légèrement plus grande */
+  margin-bottom: 2rem; /* Espacement en bas */
+  opacity: 0.9; /* Légère transparence */
+  line-height: 1.6; /* Hauteur de ligne pour lisibilité */
+}
+
+/* Bouton d'appel à l'action (CTA) de la section hero */
+.hero-cta {
+  display: inline-flex;
+  align-items: center; /* Centre les éléments verticalement */
+  background-color: var(--accent-color); /* Fond orange */
+  color: var(--white); /* Texte blanc */
+  border: none; /* Pas de bordure */
+  padding: 12px 24px; /* Espacement interne */
+  border-radius: 50px; /* Bordures arrondies */
+  font-size: 1rem; /* Taille de police standard */
+  font-weight: 600; /* Police semi-grasse */
+  cursor: pointer; /* Curseur en main */
+  transition: var(--transition); /* Transition fluide pour les interactions */
+  box-shadow: 0 4px 12px rgba(255, 102, 0, 0.3); /* Ombre portée */
+}
+
+/* Effet au survol du bouton CTA */
+.hero-cta:hover {
+  background-color: var(--white); /* Fond blanc */
+  color: var(--accent-color); /* Texte orange */
+  transform: translateY(-3px); /* Déplacement vers le haut */
+  box-shadow: 0 8px 20px rgba(255, 102, 0, 0.4); /* Ombre plus prononcée */
+}
+
+/* Icône dans le bouton CTA */
+.hero-cta i {
+  margin-left: 8px; /* Espacement à gauche */
+  transition: var(--transition); /* Transition fluide */
+}
+
+/* Déplacement de l'icône au survol */
+.hero-cta:hover i {
+  transform: translateX(4px); /* Déplacement vers la droite */
+}
+
+/* Carte d'informations utilisateur */
+.user-card {
+ margin-bottom: 100px;
+  height: 600px;
+  background: #032b52; /* Fond bleu foncé semi-transparent */
+  backdrop-filter: blur(10px); /* Effet de flou pour un aspect moderne */
+  border-radius: var(--border-radius); /* Bordures arrondies */
+  padding: 1.5rem; /* Espacement interne */
+  width: 1080px; /* Largeur fixe */
+  border: 1px solid rgba(255, 255, 255, 0.2); /* Bordure légère */
+  animation: fadeInRight 0.8s ease-out; /* Animation d'apparition depuis la droite */
+}
+
+/* Conteneur pour les informations utilisateur */
+.user-info {
+  margin-top: 100px;
+  margin-left: 70px;
+  display: flex;
+  align-items: center; /* Centre verticalement */
+}
+
+/* Avatar de l'utilisateur */
+.user-avatar {
+  
+  width: 80px; /* Taille fixe */
+  height: 80px;
+  border-radius: 50%; /* Forme circulaire */
+  overflow: hidden; /* Cache les débordements */
+  margin-right: 1.5rem; /* Espacement à droite */
+  border: 3px solid rgba(255, 255, 255, 0.3); /* Bordure légère */
+}
+
+/* Image de l'avatar */
+.user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ajuste l'image pour remplir sans déformer */
+}
+
+/* Titre dans les détails de l'utilisateur */
+.user-details  {
+  font-size: 1.8rem; /* Taille moyenne */
+  margin-bottom: 0.5rem; /* Espacement en bas */
+}
+
+
+/* Rôle de l'utilisateur */
+.user-role {
+  display: inline-block;
+  background-color: #3988d7; /* Fond bleu clair */
+  color: var(--white); /* Texte blanc */
+  padding: 0.25rem 0.75rem; /* Espacement interne */
+  border-radius: 50px; /* Bordures arrondies */
+  font-size: 0.8rem; /* Petite taille de police */
+  font-weight: 600; /* Police semi-grasse */
+  margin-bottom: 0.5rem; /* Espacement en bas */
+}
+
+/* Email et dernière connexion */
+.user-email, .last-login {
+  font-size: 0.85rem; /* Petite taille */
+  opacity: 0.8; /* Légère transparence */
+  margin-bottom: 0.25rem; /* Espacement minimal */
+}
+
+/* Illustration dans la section hero */
+.hero-illustration {
+  width: 300px;
+  
+  height: 255px;
+  animation: fadeIn 1s ease-out; /* Animation d'apparition */
+}
+
+/* Image de l'illustration */
+.hero-illustration img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--border-radius); /* Bordures arrondies */
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2); /* Ombre portée */
+}
+
+/* Sections communes */
+/* En-tête des sections */
+.section-header {
+  text-align: center; /* Centrage du texte */
+  margin-bottom: 3rem; /* Espacement en bas */
+  padding: 0 1rem; /* Espacement latéral */
+}
+
+/* Titre des sections */
+.section-title {
+  font-size: 2.2rem; /* Grande taille */
+  color: var(--primary-color); /* Bleu foncé */
+  margin-bottom: 0.75rem; /* Espacement en bas */
+  position: relative; /* Positionnement pour le pseudo-élément */
+  display: inline-block;
+}
+
+/* Ligne décorative sous les titres */
+.section-title::after {
+  content: '';
+  position: absolute;
+  width: 60px; /* Largeur fixe */
+  height: 4px; /* Hauteur de la ligne */
+  background-color: var(--accent-color); /* Orange */
+  bottom: -12px; /* Position sous le titre */
+  left: 50%; /* Centrage horizontal */
+  transform: translateX(-50%); /* Ajustement précis du centrage */
+}
+
+/* Sous-titre des sections */
+.section-subtitle {
+  font-size: 1.1rem; /* Taille modérée */
+  color: var(--text-light); /* Texte gris clair */
+  max-width: 700px; /* Largeur maximale */
+  margin: 0 auto; /* Centrage */
+}
+
+/* Section Fonctionnalités */
+/* Style pour la section des fonctionnalités */
+.features-section {
+  padding: 6rem 2rem; /* Espacement généreux */
+  background-color: var(--white); /* Fond blanc */
+}
+
+/* Grille pour les cartes de fonctionnalités */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Grille responsive */
+  gap: 2rem; /* Espacement entre les cartes */
+  max-width: 1200px; /* Largeur maximale */
+  margin: 0 auto; /* Centrage */
+}
+
+/* Carte individuelle de fonctionnalité */
+.feature-card {
+  background-color: var(--white); /* Fond blanc */
+  border-radius: var(--border-radius); /* Bordures arrondies */
+  padding: 2rem; /* Espacement interne */
+  text-align: center; /* Centrage du texte */
+  transition: var(--transition); /* Transition fluide */
+  box-shadow: var(--box-shadow); /* Ombre portée */
+  border-top: 4px solid var(--primary-color); /* Bordure supérieure bleue */
+  position: relative;
+  overflow: hidden; /* Cache les débordements */
+}
+
+/* Pseudo-élément pour effet de fond au survol */
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(0, 91, 159, 0.1) 0%, rgba(255, 102, 0, 0.05) 100%); /* Dégradé subtil */
+  z-index: 0;
+  opacity: 0; /* Invisible par défaut */
+  transition: var(--transition);
+}
+
+/* Effet au survol de la carte */
+.feature-card:hover {
+  transform: translateY(-10px); /* Déplacement vers le haut */
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15); /* Ombre plus prononcée */
+}
+
+/* Affichage du dégradé au survol */
+.feature-card:hover::before {
+  opacity: 1;
+}
+
+/* Icône de la fonctionnalité */
+.feature-icon {
+  width: 80px; /* Taille fixe */
+  height: 80px;
+  margin: 0 auto 1.5rem; /* Centrage et espacement */
+  display: flex;
+  align-items: center; /* Centrage vertical */
+  justify-content: center; /* Centrage horizontal */
+  position: relative;
+  z-index: 1; /* Au-dessus du pseudo-élément */
+}
+
+/* Image de l'icône */
+.feature-icon img {
+  width: 100%;
+  height: auto;
+  max-width: 60px; /* Taille maximale */
+  max-height: 60px;
+}
+
+/* Titre de la carte de fonctionnalité */
+.feature-card h3 {
+  font-size: 1.3rem; /* Taille moyenne */
+  margin-bottom: 1rem; /* Espacement en bas */
+  color: var(--primary-color); /* Bleu foncé */
+  position: relative;
+  z-index: 1;
+}
+
+/* Paragraphe de description */
+.feature-card p {
+  color: var(--text-light); /* Texte gris clair */
+  margin-bottom: 1.5rem; /* Espacement en bas */
+  font-size: 0.95rem; /* Taille légèrement réduite */
+  position: relative;
+  z-index: 1;
+}
+
+/* Bouton dans la carte de fonctionnalité */
+.feature-button {
+  background-color: transparent; /* Fond transparent */
+  color: var(--accent-color); /* Texte orange */
+  border: 2px solid var(--accent-color); /* Bordure orange */
+  padding: 0.5rem 1.25rem; /* Espacement interne */
+  border-radius: 50px; /* Bordures arrondies */
+  font-size: 0.9rem; /* Taille de police réduite */
+  font-weight: 600; /* Police semi-grasse */
+  cursor: pointer; /* Curseur en main */
+  transition: var(--transition); /* Transition fluide */
+  display: inline-flex;
+  align-items: center; /* Centrage vertical */
+  position: relative;
+  z-index: 1;
+}
+
+/* Effet au survol du bouton */
+.feature-button:hover {
+  background-color: var(--accent-color); /* Fond orange */
+  color: var(--white); /* Texte blanc */
+  transform: translateX(5px); /* Déplacement vers la droite */
+}
+
+/* Icône dans le bouton */
+.feature-button i {
+  margin-left: 0.5rem; /* Espacement à gauche */
+  font-size: 0.8rem; /* Petite taille */
+  transition: var(--transition);
+}
+
+/* Déplacement de l'icône au survol */
+.feature-button:hover i {
+  transform: translateX(3px); /* Déplacement vers la droite */
+}
+
+/* Section Actions Rapides */
+/* Style pour la section des actions rapides */
+.quick-actions {
+  padding: 6rem 2rem; /* Espacement généreux */
+  background-color: var(--light-color); /* Fond clair */
+}
+
+/* Grille pour les boutons d'actions rapides */
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Grille responsive */
+  gap: 1.5rem; /* Espacement entre les boutons */
+  max-width: 1200px; /* Largeur maximale */
+  margin: 0 auto; /* Centrage */
+}
+
+/* Bouton d'action rapide */
+.action-button {
+  background-color: var(--white); /* Fond blanc */
+  border: none; /* Pas de bordure */
+  border-radius: var(--border-radius); /* Bordures arrondies */
+  padding: 1.75rem 1rem; /* Espacement interne */
+  cursor: pointer; /* Curseur en main */
+  transition: var(--transition); /* Transition fluide */
+  box-shadow: var(--box-shadow); /* Ombre portée */
+  display: flex;
+  flex-direction: column; /* Disposition en colonne */
+  align-items: center; /* Centrage horizontal */
+  text-align: center; /* Centrage du texte */
+  position: relative;
+  overflow: hidden; /* Cache les débordements */
+}
+
+/* Ligne décorative sous le bouton */
+.action-button::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px; /* Hauteur initiale */
+  background-color: var(--primary-color); /* Bleu foncé */
+  transition: var(--transition);
+}
+
+/* Effet au survol du bouton */
+.action-button:hover {
+  transform: translateY(-5px); /* Déplacement vers le haut */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); /* Ombre plus prononcée */
+}
+
+/* Changement de la ligne décorative au survol */
+.action-button:hover::after {
+  height: 6px; /* Hauteur augmentée */
+  background-color: var(--accent-color); /* Orange */
+}
+
+/* Icône dans le bouton d'action */
+.action-icon {
+  font-size: 2.2rem; /* Grande taille */
+  margin-bottom: 1rem; /* Espacement en bas */
+  color: var(--primary-color); /* Bleu foncé */
+  transition: var(--transition);
+}
+
+/* Effet au survol de l'icône */
+.action-button:hover .action-icon {
+  color: var(--accent-color); /* Orange */
+  transform: scale(1.1); /* Zoom léger */
+}
+
+/* Texte du bouton */
+.action-button span {
+  font-weight: 600; /* Police semi-grasse */
+  font-size: 1.05rem; /* Taille légèrement augmentée */
+  transition: var(--transition);
+}
+
+/* Changement de couleur du texte au survol */
+.action-button:hover span {
+  color: var(--primary-color); /* Bleu foncé */
+}
+
+/* Section Statistiques */
+/* Style pour la section des statistiques */
+.stats-section {
+  padding: 5rem 2rem; /* Espacement généreux */
+  background-color: var(--primary-color); /* Fond bleu foncé */
+  color: var(--white); /* Texte blanc */
+  position: relative;
+  overflow: hidden; /* Cache les débordements */
+}
+
+/* Pseudo-élément pour effet de fond */
+.stats-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="rgba(255,255,255,0.03)" d="M0,0 L100,0 L100,100 L0,100 Z"></path></svg>'); /* SVG pour texture subtile */
+  background-size: cover;
+  opacity: 0.5; /* Transparence */
+}
+
+/* Grille pour les cartes de statistiques */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Grille responsive */
+  gap: 2rem; /* Espacement entre les cartes */
+  max-width: 1200px; /* Largeur maximale */
+  margin: 0 auto; /* Centrage */
+  position: relative;
+  z-index: 1; /* Au-dessus du fond */
+}
+
+/* Carte individuelle de statistique */
+.stat-card {
+  text-align: center; /* Centrage du texte */
+  padding: 2rem; /* Espacement interne */
+  background: rgba(255, 255, 255, 0.1); /* Fond semi-transparent */
+  backdrop-filter: blur(5px); /* Effet de flou */
+  border-radius: var(--border-radius); /* Bordures arrondies */
+  transition: var(--transition);
+}
+
+/* Effet au survol de la carte */
+.stat-card:hover {
+  transform: translateY(-5px); /* Déplacement vers le haut */
+  background: rgba(255, 255, 255, 0.15); /* Fond légèrement plus clair */
+}
+
+/* Valeur de la statistique */
+.stat-value {
+  font-size: 3rem; /* Grande taille */
+  font-weight: 700; /* Police grasse */
+  margin-bottom: 0.5rem; /* Espacement en bas */
+  color: var(--accent-color); /* Orange */
+}
+
+/* Libellé de la statistique */
+.stat-label {
+  font-size: 1.1rem; /* Taille modérée */
+  opacity: 0.9; /* Légère transparence */
+  font-weight: 500; /* Police moyenne */
+}
+
+/* Footer */
+/* Style pour le pied de page */
+.footer {
+  background-color: var(--dark-color); /* Fond sombre */
+  color: var(--white); /* Texte blanc */
+  padding: 4rem 2rem 2rem; /* Espacement interne */
+}
+
+/* Conteneur du contenu du footer */
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Grille responsive */
+  gap: 3rem; /* Espacement entre les sections */
+  max-width: 1200px; /* Largeur maximale */
+  margin: 0 auto; /* Centrage */
+}
+
+/* Marque dans le footer */
+.footer-brand h3 {
+  font-size: 1.5rem; /* Taille moyenne */
+  margin-bottom: 1rem; /* Espacement en bas */
+  color: var(--white); /* Texte blanc */
+}
+
+/* Description de la marque */
+.footer-brand p {
+  opacity: 0.7; /* Transparence */
+  margin-bottom: 1.5rem; /* Espacement en bas */
+  line-height: 1.6; /* Hauteur de ligne */
+}
+
+/* Liens vers les réseaux sociaux */
+.social-links {
+  display: flex;
+  gap: 1rem; /* Espacement entre les icônes */
+}
+
+/* Style des icônes de réseaux sociaux */
+.social-links a {
+  display: flex;
+  align-items: center; /* Centrage vertical */
+  justify-content: center; /* Centrage horizontal */
+  width: 36px; /* Taille fixe */
+  height: 36px;
+  border-radius: 50%; /* Forme circulaire */
+  background-color: rgba(255, 255, 255, 0.1); /* Fond semi-transparent */
+  color: var(--white); /* Icône blanche */
+  transition: var(--transition);
+}
+
+/* Effet au survol des icônes */
+.social-links a:hover {
+  background-color: var(--accent-color); /* Fond orange */
+  transform: translateY(-3px); /* Déplacement vers le haut */
+}
+
+/* Groupe de liens */
+.link-group {
+  margin-bottom: 2rem; /* Espacement en bas */
+}
+
+/* Titre des groupes de liens */
+.link-group h4 {
+  font-size: 1.1rem; /* Taille modérée */
+  margin-bottom: 1rem; /* Espacement en bas */
+  color: var(--white); /* Texte blanc */
+  position: relative;
+  padding-bottom: 0.5rem; /* Espacement pour la ligne décorative */
+}
+
+/* Ligne décorative sous les titres */
+.link-group h4::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px; /* Largeur fixe */
+  height: 2px; /* Hauteur de la ligne */
+  background-color: var(--accent-color); /* Orange */
+}
+
+/* Liens dans les groupes */
+.link-group a {
+  display: block;
+  color: var(--text-light); /* Texte gris clair */
+  margin-bottom: 0.5rem; /* Espacement en bas */
+  transition: var(--transition);
+  text-decoration: none; /* Pas de soulignement */
+}
+
+/* Effet au survol des liens */
+.link-group a:hover {
+  color: var(--accent-color); /* Orange */
+  padding-left: 5px; /* Décalage à gauche */
+}
+
+/* Bas du footer */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1); /* Bordure supérieure légère */
+  padding-top: 2rem; /* Espacement en haut */
+  margin-top: 2rem; /* Espacement externe */
+  display: flex;
+  flex-wrap: wrap; /* Retour à la ligne si nécessaire */
+  justify-content: space-between; /* Espace les éléments */
+  align-items: center; /* Centre verticalement */
+  max-width: 1200px; /* Largeur maximale */
+  margin: 2rem auto 0; /* Centrage */
+}
+
+/* Liens légaux */
+.legal-links {
+  display: flex;
+  gap: 1.5rem; /* Espacement entre les liens */
+}
+
+/* Style des liens légaux */
+.legal-links a {
+  color: var(--text-light); /* Texte gris clair */
+  font-size: 0.9rem; /* Petite taille */
+  transition: var(--transition);
+  text-decoration: none; /* Pas de soulignement */
+}
+
+/* Effet au survol des liens légaux */
+.legal-links a:hover {
+  color: var(--accent-color); /* Orange */
+}
+
+/* Mention de copyright */
+.copyright {
+  font-size: 0.9rem; /* Petite taille */
+  opacity: 0.7; /* Transparence */
+  margin-top: 240px; /* Grand espacement en haut (peut-être une erreur ?) */
+  margin-right: -150px; /* Décalage négatif à droite (peut-être une erreur ?) */
+}
+
+/* Animations */
+/* Animation d'apparition simple */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Animation d'apparition avec montée */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px); /* Départ décalé vers le bas */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0); /* Position finale */
+  }
+}
+
+/* Animation d'apparition depuis la droite */
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px); /* Départ décalé à droite */
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0); /* Position finale */
+  }
+}
+
+/* Responsive Design */
+/* Pour écrans jusqu'à 992px */
+@media (max-width: 992px) {
+  .hero-content1 {
+    flex-direction: column; /* Passage en colonne pour les petits écrans */
+  }
+  
+  .hero-text {
+    padding-right: 0; /* Suppression de l'espacement à droite */
+    margin-bottom: 2rem; /* Espacement en bas */
+    text-align: center; /* Centrage du texte */
+  }
+  
+  .user-card {
+    margin: 0 auto; /* Centrage de la carte utilisateur */
+  }
+  
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr); /* Deux colonnes pour les fonctionnalités */
+  }
+}
+
+/* Pour écrans jusqu'à 768px */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.2rem; /* Réduction de la taille du titre */
+  }
+  
+  .hero-subtitle {
+    font-size: 1.2rem; /* Réduction de la taille du sous-titre */
+  }
+  
+  .section-title {
+    font-size: 1.8rem; /* Réduction de la taille des titres de section */
+  }
+  
+  .features-grid {
+    grid-template-columns: 1fr; /* Une seule colonne pour les fonctionnalités */
+  }
+  
+  .actions-grid {
+    grid-template-columns: repeat(2, 1fr); /* Deux colonnes pour les actions */
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr); /* Deux colonnes pour les statistiques */
+  }
+}
+
+/* Pour écrans jusqu'à 576px */
+@media (max-width: 576px) {
+  .hero-section {
+    padding: 3rem 1rem; /* Réduction de l'espacement */
+  }
+  
+  .user-info {
+    flex-direction: column; /* Disposition en colonne pour les infos utilisateur */
+    text-align: center; /* Centrage du texte */
+  }
+  
+  .user-avatar {
+    margin-right: 0; /* Suppression de l'espacement à droite */
+    margin-bottom: 1rem; /* Espacement en bas */
+  }
+  
+  .actions-grid {
+    grid-template-columns: 1fr; /* Une seule colonne pour les actions */
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr; /* Une seule colonne pour les statistiques */
+  }
+  
+  .footer-content {
+    grid-template-columns: 1fr; /* Une seule colonne pour le footer */
+  }
+  
+  .footer-bottom {
+    flex-direction: column; /* Disposition en colonne */
+    gap: 1rem; /* Espacement entre les éléments */
+    text-align: center; /* Centrage du texte */
+  }
+  
+  .legal-links {
+    justify-content: center; /* Centrage des liens légaux */
+    flex-wrap: wrap; /* Retour à la ligne si nécessaire */
+  }
+}

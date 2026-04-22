@@ -1,0 +1,395 @@
+/* Styles de base pour la barre de navigation */
+.navbar {
+  position: fixed; /* Position fixe en haut de la page */
+  top: 0; left: 0; right: 0; /* Étend sur toute la largeur */
+  height: 70px; /* Hauteur fixe */
+  background-color: #ffffff; /* Fond blanc */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Ombre légère pour effet de profondeur */
+  display: flex; /* Affichage en flexbox */
+  align-items: center; /* Alignement vertical au centre */
+  z-index: 1000; /* Au-dessus des autres éléments */
+  transition: all 0.3s ease; /* Animation fluide pour les changements */
+}
+
+/* Style lorsque la page est défilée */
+.navbar.scrolled {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Ombre plus prononcée */
+  background-color: rgba(255, 255, 255, 0.98); /* Fond légèrement transparent */
+}
+
+/* Conteneur principal de la barre de navigation */
+.navbar-container {
+  width: 100%; /* Largeur totale */
+  max-width: 1400px; /* Largeur maximale */
+  margin: 0 auto; /* Centrage horizontal */
+  padding: 0 20px; /* Espacement intérieur horizontal */
+  display: flex; /* Affichage en flexbox */
+  justify-content: space-between; /* Espacement entre les sections */
+  align-items: center; /* Alignement vertical au centre */
+}
+
+/* Styles pour la marque/logo */
+.navbar-brand {
+  display: flex; /* Affichage en flexbox */
+  align-items: center; /* Alignement vertical */
+  cursor: pointer; /* Curseur en main */
+  gap: 10px; /* Espacement entre logo et nom */
+}
+
+/* Conteneur du logo */
+.logo {
+  width: 40px; /* Largeur fixe */
+  height: 40px; /* Hauteur fixe */
+  display: flex; /* Affichage en flexbox */
+  align-items: center; /* Centrage vertical */
+  justify-content: center; /* Centrage horizontal */
+}
+
+/* Image du logo */
+.logo-icon img {
+  width: 100%; /* Largeur totale */
+  height: auto; /* Hauteur proportionnelle */
+}
+
+/* Nom de l'application */
+.app-name {
+  font-size: 1.5rem; /* Taille de police */
+  font-weight: 700; /* Texte en gras */
+  color: #2c3e50; /* Couleur bleu-gris foncé */
+  margin-right: 20px; /* Marge à droite */
+}
+
+/* Conteneur des liens de navigation */
+.navbar-links {
+  display: flex; /* Affichage en flexbox */
+  gap: 15px; /* Espacement entre les boutons */
+}
+
+/* Style des boutons de navigation */
+.nav-button {
+  display: flex; /* Affichage en flexbox */
+  align-items: center; /* Alignement vertical */
+  gap: 8px; /* Espacement entre icône et texte */
+  padding: 8px 16px; /* Espacement intérieur */
+  border-radius: 6px; /* Bordures arrondies */
+  background: transparent; /* Fond transparent */
+  border: none; /* Pas de bordure */
+  cursor: pointer; /* Curseur en main */
+  font-size: 0.95rem; /* Taille de police */
+  color: #34495e; /* Couleur gris-bleu */
+  transition: all 0.2s ease; /* Animation fluide */
+}
+
+/* Effet au survol des boutons */
+.nav-button:hover {
+  background-color: #f5f7fa; /* Fond gris clair */
+  color: #2980b9; /* Couleur bleu vif */
+}
+
+/* Style du bouton actif */
+.nav-button.active {
+  background-color: #e8f4fc; /* Fond bleu très clair */
+  color: #2980b9; /* Couleur bleu vif */
+  font-weight: 500; /* Texte légèrement en gras */
+}
+
+/* Taille des icônes de navigation */
+.nav-icon {
+  font-size: 1.2rem; /* Taille de l'icône */
+}
+
+/* Section utilisateur */
+.navbar-user-section {
+  display: flex; /* Affichage en flexbox */
+  align-items: center; /* Alignement vertical */
+  gap: 20px; /* Espacement entre les éléments */
+}
+
+/* Conteneur du menu déroulant utilisateur */
+.user-dropdown {
+  position: relative; /* Positionnement relatif pour le menu déroulant */
+}
+
+/* Bouton utilisateur */
+.user-button {
+  display: flex; /* Affichage en flexbox */
+  align-items: center; /* Alignement vertical */
+  gap: 8px; /* Espacement entre éléments */
+  background: transparent; /* Fond transparent */
+  border: none; /* Pas de bordure */
+  cursor: pointer; /* Curseur en main */
+  padding: 6px 12px; /* Espacement intérieur */
+  border-radius: 30px; /* Bordures très arrondies */
+  transition: all 0.2s ease; /* Animation fluide */
+}
+
+/* Conteneur pour les icônes avec badge */
+.icon-with-badge {
+  position: relative; /* Positionnement relatif pour le badge */
+  display: inline-block; /* Affichage en ligne */
+}
+
+/* Badge de notification */
+.notification-badge {
+  position: absolute; /* Positionnement absolu */
+  top: -8px; right: -8px; /* Position en haut à droite */
+  background-color: #ff4d4f; /* Fond rouge */
+  color: white; /* Texte blanc */
+  border-radius: 50%; /* Forme circulaire */
+  width: 18px; height: 18px; /* Dimensions fixes */
+  display: flex; /* Affichage en flexbox */
+  align-items: center; /* Centrage vertical */
+  justify-content: center; /* Centrage horizontal */
+  font-size: 10px; /* Taille de police */
+  font-weight: bold; /* Texte en gras */
+}
+
+/* Avatar utilisateur */
+.user-avatar {
+  font-size: 1.8rem; /* Taille de l'icône */
+  color: #7f8c8d; /* Couleur gris clair */
+}
+
+/* Nom d'utilisateur */
+.username {
+  font-size: 0.9rem; /* Taille de police */
+  font-weight: 500; /* Texte légèrement en gras */
+  color: #2c3e50; /* Couleur bleu-gris foncé */
+}
+
+/* Flèche du menu déroulant */
+.dropdown-arrow {
+  font-size: 0.8rem; /* Taille de l'icône */
+  color: #7f8c8d; /* Couleur gris clair */
+  transition: transform 0.2s ease; /* Animation fluide pour la rotation */
+}
+
+/* Rotation de la flèche lorsque le menu est ouvert */
+.dropdown-arrow.rotate {
+  transform: rotate(180deg); /* Rotation de 180 degrés */
+}
+
+/* Menu déroulant utilisateur */
+.dropdown-menu {
+  position: absolute; /* Positionnement absolu */
+  right: 0; /* Aligné à droite */
+  top: 50px; /* Position sous le bouton utilisateur */
+  width: 280px; /* Largeur fixe */
+  background: #ffffff; /* Fond blanc */
+  border-radius: 8px; /* Bordures arrondies */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Ombre portée */
+  padding: 15px; /* Espacement intérieur */
+  z-index: 1001; /* Au-dessus de la barre de navigation */
+  animation: fadeIn 0.2s ease; /* Animation d'apparition */
+}
+
+/* Animation d'apparition pour le menu déroulant */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); } /* Début : invisible et décalé */
+  to { opacity: 1; transform: translateY(0); } /* Fin : visible */
+}
+
+/* Informations utilisateur dans le menu déroulant */
+.user-info1 {
+  display: flex; /* Affichage en flexbox */
+  align-items: center; /* Alignement vertical */
+  gap: 12px; /* Espacement entre éléments */
+  margin-bottom: 15px; /* Marge inférieure */
+}
+
+/* Avatar dans le menu déroulant */
+.dropdown-avatar {
+  font-size: 2.5rem; /* Taille de l'icône */
+  color: #7f8c8d; /* Couleur gris clair */
+}
+
+/* Bouton pour consulter le profil */
+.button-ajouter {
+  background-color: #3498db; /* Fond bleu */
+  color: white; /* Texte blanc */
+  border: none; /* Pas de bordure */
+  padding: 8px 15px; /* Espacement intérieur */
+  border-radius: 4px; /* Bordures arrondies */
+  cursor: pointer; /* Curseur en main */
+  font-size: 0.85rem; /* Taille de police */
+  transition: background-color 0.2s ease; /* Animation fluide */
+}
+
+/* Effet au survol du bouton de profil */
+.button-ajouter:hover {
+  background-color: #2980b9; /* Fond bleu plus foncé */
+}
+
+/* Séparateur dans le menu déroulant */
+.dropdown-divider {
+  height: 1px; /* Hauteur de la ligne */
+  background-color: #ecf0f1; /* Couleur gris clair */
+  margin: 12px 0; /* Marges verticale */
+}
+
+/* Informations sur la dernière connexion */
+.last-login {
+  display: flex; /* Affichage en flexbox */
+  flex-direction: column; /* Organisation en colonne */
+  gap: 4px; /* Espacement entre lignes */
+  font-size: 0.8rem; /* Taille de police */
+  color: #7f8c8d; /* Couleur gris clair */
+  margin-bottom: 15px; /* Marge inférieure */
+}
+
+/* Heure de la dernière connexion */
+.login-time {
+  font-weight: 500; /* Texte légèrement en gras */
+  color: #2c3e50; /* Couleur bleu-gris foncé */
+}
+
+/* Bouton de déconnexion */
+.logout-button {
+  display: flex; /* Affichage en flexbox */
+  align-items: center; /* Alignement vertical */
+  gap: 8px; /* Espacement entre icône et texte */
+  width: 100%; /* Largeur totale */
+  padding: 8px 12px; /* Espacement intérieur */
+  background: #f5f7fa; /* Fond gris clair */
+  border: none; /* Pas de bordure */
+  border-radius: 4px; /* Bordures arrondies */
+  color: #e74c3c; /* Couleur rouge */
+  cursor: pointer; /* Curseur en main */
+  font-size: 0.9rem; /* Taille de police */
+  transition: all 0.2s ease; /* Animation fluide */
+}
+
+/* Effet au survol du bouton de déconnexion */
+.logout-button:hover {
+  background: #fdecea; /* Fond rouge clair */
+}
+
+/* Bouton du menu mobile */
+.mobile-menu-button {
+  display: none; /* Caché par défaut */
+  flex-direction: column; /* Organisation en colonne */
+  justify-content: space-between; /* Espacement entre les lignes */
+  width: 30px; /* Largeur fixe */
+  height: 21px; /* Hauteur fixe */
+  background: transparent; /* Fond transparent */
+  border: none; /* Pas de bordure */
+  cursor: pointer; /* Curseur en main */
+  padding: 0; /* Pas de padding */
+  z-index: 1002; /* Au-dessus du menu mobile */
+}
+
+/* Lignes du bouton hamburger */
+.mobile-menu-button span {
+  display: block; /* Affichage en bloc */
+  height: 3px; /* Hauteur des lignes */
+  width: 100%; /* Largeur totale */
+  background-color: #2c3e50; /* Couleur bleu-gris foncé */
+  border-radius: 3px; /* Bordures arrondies */
+  transition: all 0.3s ease; /* Animation fluide */
+}
+
+/* Transformation des lignes en croix (menu ouvert) */
+.mobile-menu-button.open span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg); /* Ligne supérieure en diagonale */
+}
+.mobile-menu-button.open span:nth-child(2) {
+  opacity: 0; /* Ligne centrale invisible */
+}
+.mobile-menu-button.open span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg); /* Ligne inférieure en diagonale */
+}
+
+/* Menu mobile */
+.mobile-menu {
+  position: fixed; /* Position fixe */
+  top: 70px; /* Sous la barre de navigation */
+  left: 0; right: 0; /* Étend sur toute la largeur */
+  background: #ffffff; /* Fond blanc */
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1); /* Ombre portée */
+  padding: 20px; /* Espacement intérieur */
+  display: flex; /* Affichage en flexbox */
+  flex-direction: column; /* Organisation en colonne */
+  gap: 15px; /* Espacement entre éléments */
+  z-index: 999; /* Derrière le bouton mobile */
+  animation: slideDown 0.3s ease; /* Animation de glissement */
+}
+
+/* Animation de glissement pour le menu mobile */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); } /* Début : invisible et décalé */
+  to { opacity: 1; transform: translateY(0); } /* Fin : visible */
+}
+
+/* Boutons du menu mobile */
+.mobile-nav-button {
+  display: flex; /* Affichage en flexbox */
+  align-items: center; /* Alignement vertical */
+  gap: 12px; /* Espacement entre icône et texte */
+  padding: 12px 15px; /* Espacement intérieur */
+  border-radius: 6px; /* Bordures arrondies */
+  background: transparent; /* Fond transparent */
+  border: none; /* Pas de bordure */
+  cursor: pointer; /* Curseur en main */
+  font-size: 1rem; /* Taille de police */
+  color: #34495e; /* Couleur gris-bleu */
+  transition: all 0.2s ease; /* Animation fluide */
+}
+
+/* Effet au survol ou état actif des boutons mobiles */
+.mobile-nav-button:hover, .mobile-nav-button.active {
+  background-color: #f5f7fa; /* Fond gris clair */
+  color: #2980b9; /* Couleur bleu vif */
+}
+
+/* Style du bouton mobile actif */
+.mobile-nav-button.active {
+  font-weight: 500; /* Texte légèrement en gras */
+}
+
+/* Icônes du menu mobile */
+.mobile-nav-icon {
+  font-size: 1.2rem; /* Taille de l'icône */
+}
+
+/* Bouton de déconnexion dans le menu mobile */
+.mobile-logout-button {
+  display: flex; /* Affichage en flexbox */
+  align-items: center; /* Alignement vertical */
+  gap: 12px; /* Espacement entre icône et texte */
+  padding: 12px 15px; /* Espacement intérieur */
+  border-radius: 6px; /* Bordures arrondies */
+  background: #f5f7fa; /* Fond gris clair */
+  border: none; /* Pas de bordure */
+  cursor: pointer; /* Curseur en main */
+  font-size: 1rem; /* Taille de police */
+  color: #e74c3c; /* Couleur rouge */
+  margin-top: 10px; /* Marge supérieure */
+  transition: all 0.2s ease; /* Animation fluide */
+}
+
+/* Effet au survol du bouton de déconnexion mobile */
+.mobile-logout-button:hover {
+  background: #fdecea; /* Fond rouge clair */
+}
+
+/* Styles responsifs pour écrans jusqu'à 992px */
+@media (max-width: 992px) {
+  .navbar-links {
+    display: none; /* Masque les liens de navigation */
+  }
+ 
+  .mobile-menu-button {
+    display: flex; /* Affiche le bouton hamburger */
+  }
+}
+
+/* Styles responsifs pour écrans jusqu'à 576px */
+@media (max-width: 576px) {
+  .app-name {
+    font-size: 1.2rem; /* Réduit la taille du nom de l'application */
+  }
+ 
+  .dropdown-menu {
+    width: 240px; /* Réduit la largeur du menu déroulant */
+  }
+}

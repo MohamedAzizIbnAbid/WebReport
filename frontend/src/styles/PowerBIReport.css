@@ -1,0 +1,79 @@
+/* Conteneur principal pour le rapport Power BI */
+/* Style pour le conteneur qui encapsule le rapport Power BI */
+.powerbi-container {
+  width: 1530px; /* Largeur fixe pour le conteneur */
+  margin-top: 90px; /* Espacement en haut pour éviter le chevauchement avec d'autres éléments */
+  height: 80vh; /* Hauteur relative à 80% de la fenêtre */
+  padding: 20px; /* Espacement interne pour le contenu */
+  border-radius: 20px; /* Bordures arrondies pour un aspect moderne */
+  background: linear-gradient(135deg, #ffffff, #f4f4f4); /* Dégradé subtil de blanc à gris clair */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); /* Ombre légère pour effet de profondeur */
+  border: 1px solid #e0e0e0; /* Bordure grise claire */
+  overflow: hidden; /* Cache tout contenu débordant */
+  animation: fadeIn 1s ease-in-out; /* Animation d'apparition fluide */
+}
+
+/* Style pour l'iframe contenant le rapport Power BI */
+.powerbi-container iframe {
+  width: 1500px; /* Largeur complète du conteneur parent */
+  height: 75vh; /* Hauteur relative à 75% de la fenêtre */
+  border: none; /* Suppression des bordures par défaut */
+  border-radius: 12px; /* Bordures arrondies pour l'iframe */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transition fluide pour les transformations et ombres */
+}
+
+/* Conteneur pour les boutons d'exportation et de rafraîchissement */
+.export-buttons {
+  position: relative;
+  z-index: 1000; /* Assure que les boutons sont au-dessus des autres éléments */
+  margin-top: 5px; /* Espacement en haut */
+  text-align: center; /* Centre les boutons horizontalement */
+}
+
+/* Style commun pour les boutons d'exportation et de rafraîchissement */
+.export-button, .refresh-button {
+  padding: 10px 20px; /* Espacement interne pour un aspect confortable */
+  margin: 0 10px; /* Espacement horizontal entre les boutons */
+  background-color: #4CAF50; /* Fond vert */
+  color: white; /* Texte blanc */
+  border: none; /* Pas de bordure */
+  border-radius: 4px; /* Bordures légèrement arrondies */
+  cursor: pointer; /* Curseur en main */
+  font-size: 16px; /* Taille de police standard */
+}
+
+/* Effet au survol des boutons */
+.export-button:hover, .refresh-button:hover {
+  background-color: #45a049; /* Vert légèrement plus foncé */
+}
+
+/* Effet au survol de l'iframe */
+.powerbi-container iframe:hover {
+  transform: scale(1.01); /* Légère mise à l'échelle pour effet de zoom */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); /* Ombre plus prononcée */
+}
+
+/* Animation */
+/* Animation d'apparition pour le conteneur */
+@keyframes fadeIn {
+  from {
+    opacity: 0; /* Départ invisible */
+    transform: translateY(30px); /* Décalage vers le bas */
+  }
+  to {
+    opacity: 1; /* Apparition complète */
+    transform: translateY(0); /* Position finale */
+  }
+}
+
+/* Responsive */
+/* Styles pour les écrans jusqu'à 768px */
+@media (max-width: 768px) {
+  .powerbi-container {
+    padding: 15px; /* Réduction de l'espacement interne */
+  }
+
+  .powerbi-container iframe {
+    height: 60vh; /* Réduction de la hauteur de l'iframe */
+  }
+}

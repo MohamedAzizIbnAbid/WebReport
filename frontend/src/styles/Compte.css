@@ -1,0 +1,582 @@
+/* Réinitialisation des marges et paddings du body */
+body {
+  margin: 0; /* Supprime les marges par défaut */
+  padding: 0; /* Supprime les paddings par défaut */
+  height: 100%; /* Hauteur complète */
+  background: #0d47a1; /* Fond bleu foncé */
+}
+
+/* Conteneur principal du tableau de bord du compte */
+.account-dashboard {
+  background-size: 300% 300%; /* Taille de fond pour l'animation de dégradé */
+  animation: cosmicGradient 15s ease infinite; /* Animation de dégradé fluide */
+  height: 100vh; /* Hauteur de 100% de la fenêtre */
+  display: flex; /* Affichage en flexbox */
+  justify-content: center; /* Centrage horizontal */
+  align-items: center; /* Centrage vertical */
+  padding: 20px; /* Espacement intérieur */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Police principale avec alternatives */
+  position: relative; /* Positionnement relatif pour les pseudo-éléments */
+  overflow: hidden; /* Masque le contenu débordant */
+  margin-top: 32px; /* Marge supérieure pour la barre de navigation */
+}
+
+/* Animation de dégradé pour le fond */
+@keyframes cosmicGradient {
+  0% { background-position: 0% 50%; } /* Position initiale du dégradé */
+  50% { background-position: 100% 50%; } /* Position intermédiaire */
+  100% { background-position: 0% 50%; } /* Retour à la position initiale */
+}
+
+/* Effet d'étoiles en arrière-plan */
+.account-dashboard::before {
+  content: ""; /* Contenu vide pour le pseudo-élément */
+  position: absolute; /* Positionnement absolu */
+  top: 0; left: 0; right: 0; bottom: 0; /* Étend à tout le conteneur */
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.1) 0%, transparent 25%),
+    radial-gradient(circle at 80% 70%, rgba(255,255,255,0.1) 0%, transparent 25%); /* Effet de lumière diffuse */
+  animation: twinkle 5s infinite alternate; /* Animation de scintillement */
+}
+
+/* Animation de scintillement pour l'effet d'étoiles */
+@keyframes twinkle {
+  0% { opacity: 0.7; } /* Opacité réduite */
+  100% { opacity: 1; } /* Opacité maximale */
+}
+
+/* Conteneur principal du contenu du compte */
+.account-content {
+  background: rgba(255, 255, 255, 0.95); /* Fond blanc semi-transparent */
+  backdrop-filter: blur(10px); /* Effet de flou en arrière-plan */
+  border-radius: 10px; /* Bordures arrondies */
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.2),
+    0 5px 15px rgba(0, 0, 0, 0.1); /* Ombres portées pour profondeur */
+  width: 1100px; /* Largeur fixe */
+  padding: 30px; /* Espacement intérieur */
+  height: 89vh; /* Hauteur de 89% de la fenêtre */
+  transform-style: preserve-3d; /* Support pour transformations 3D */
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Transition fluide */
+  border: 1px solid rgba(255, 255, 255, 0.3); /* Bordure subtile */
+  position: relative; /* Positionnement relatif pour les pseudo-éléments */
+  overflow: hidden; /* Masque le contenu débordant */
+}
+
+/* Effet de halo sous le conteneur */
+.account-content::after {
+  content: ''; /* Contenu vide pour le pseudo-élément */
+  position: absolute; /* Positionnement absolu */
+  bottom: -10px; /* Position en bas */
+  left: 5%; /* Décalage à gauche */
+  width: 90%; /* Largeur du halo */
+  height: 20px; /* Hauteur du halo */
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.15) 0%, transparent 80%); /* Dégradé radial */
+  z-index: -1; /* Derrière le contenu */
+  filter: blur(5px); /* Flou pour effet doux */
+  animation: pulseGlow 3s infinite alternate; /* Animation de pulsation */
+}
+
+/* Animation de pulsation pour le halo */
+@keyframes pulseGlow {
+  0% { opacity: 0.7; transform: scale(0.95); } /* Opacité et échelle réduites */
+  100% { opacity: 1; transform: scale(1); } /* Opacité et échelle maximales */
+}
+
+/* Titre du compte */
+.account-title {
+  color: #007BFF; /* Couleur bleue */
+  text-align: center; /* Texte centré */
+  margin-bottom: 30px; /* Marge inférieure */
+  font-size: 24px; /* Taille de police */
+  margin-top: -20px; /* Ajustement vertical */
+  position: relative; /* Positionnement relatif pour le pseudo-élément */
+  letter-spacing: -0.5px; /* Espacement des lettres */
+  text-shadow: 0 2px 4px rgba(0, 123, 255, 0.2); /* Ombre portée */
+}
+
+/* Ligne décorative sous le titre */
+.account-title::after {
+  content: ''; /* Contenu vide */
+  display: block; /* Affichage en bloc */
+  width: 60px; /* Largeur de la ligne */
+  height: 3px; /* Hauteur de la ligne */
+  background: linear-gradient(to right, #007BFF, #00a8ff); /* Dégradé bleu */
+  margin: 10px auto 0; /* Centrage avec marge */
+  border-radius: 2px; /* Bordures arrondies */
+  box-shadow: 0 2px 5px rgba(0, 123, 255, 0.3); /* Ombre portée */
+}
+
+/* Section du profil en mode visualisation */
+.account-profile {
+  display: flex; /* Affichage en flexbox */
+  flex-direction: column; /* Organisation en colonne */
+  gap: 15px; /* Espacement entre les éléments */
+}
+
+/* Conteneur des détails du profil */
+.profile-details {
+  display: flex; /* Affichage en flexbox */
+  flex-direction: column; /* Organisation en colonne */
+  gap: 9px; /* Espacement entre les lignes */
+}
+
+/* Ligne de détails */
+.detail-row {
+  display: flex; /* Affichage en flexbox */
+  gap: 10px; /* Espacement entre les cartes */
+  width: 900px; /* Largeur fixe */
+  margin-left: 75px; /* Marge à gauche pour centrage */
+}
+
+/* Carte individuelle pour chaque détail */
+.detail-card {
+  flex: 1; /* Prend l'espace disponible */
+  background-color: #9ad2f8; /* Fond bleu clair */
+  padding: 20px; /* Espacement intérieur */
+  border-radius: 8px; /* Bordures arrondies */
+  border-left: 4px solid #2196f3; /* Bordure gauche bleue */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* Ombre légère */
+  transition: all 0.3s ease; /* Animation fluide */
+}
+
+/* Effet au survol de la carte */
+.detail-card:hover {
+  transform: translateY(-3px); /* Déplacement vers le haut */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Ombre plus prononcée */
+}
+
+/* Label des détails */
+.detail-label {
+  display: block; /* Affichage en bloc */
+  font-weight: 600; /* Texte en gras */
+  color: #0d47a1; /* Couleur bleu foncé */
+  margin-bottom: 8px; /* Marge inférieure */
+  font-size: 0.95rem; /* Taille de police */
+}
+
+/* Valeur des détails */
+.detail-value {
+  font-size: 1.1rem; /* Taille de police */
+  color: #333; /* Couleur gris foncé */
+}
+
+/* Style pour le rôle administrateur */
+.detail-value--administrateur {
+  color: #d32f2f; /* Couleur rouge */
+  font-weight: 600; /* Texte en gras */
+}
+
+/* Style pour le rôle utilisateur */
+.detail-value--utilisateur {
+  color: #388e3c; /* Couleur verte */
+  font-weight: 600; /* Texte en gras */
+}
+
+/* Formulaire en mode édition */
+.account-form {
+  display: flex; /* Affichage en flexbox */
+  flex-direction: column; /* Organisation en colonne */
+  gap: 20px; /* Espacement entre les éléments */
+  height: auto; /* Hauteur automatique */
+}
+
+/* Ligne de champs du formulaire */
+.form-row {
+  display: flex; /* Affichage en flexbox */
+  gap: 20px; /* Espacement entre les champs */
+}
+
+/* Champ individuel du formulaire */
+.form-field {
+  flex: 1; /* Prend l'espace disponible */
+  display: flex; /* Affichage en flexbox */
+  flex-direction: column; /* Organisation en colonne */
+  gap: 15px; /* Espacement entre label et input */
+}
+
+/* Style des labels du formulaire */
+.form-field label {
+  font-weight: 600; /* Texte en gras */
+  color: #0d47a1; /* Couleur bleu foncé */
+  display: flex; /* Affichage en flexbox */
+  align-items: center; /* Alignement vertical */
+  gap: 8px; /* Espacement entre icône et texte */
+}
+
+/* Style des champs de saisie */
+.form-input {
+  padding: 12px 15px; /* Espacement intérieur */
+  border: 1px solid #ddd; /* Bordure grise */
+  border-radius: 6px; /* Bordures arrondies */
+  font-size: 1rem; /* Taille de police */
+  transition: all 0.3s; /* Animation fluide */
+  background-color: #f8faff; /* Fond bleu très clair */
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05); /* Ombre interne */
+  width: 100%; /* Largeur totale */
+}
+
+/* Style des champs au focus */
+.form-input:focus {
+  outline: none; /* Supprime le contour par défaut */
+  border-color: #007BFF; /* Bordure bleue */
+  box-shadow:
+    0 0 0 3px rgba(0, 123, 255, 0.2),
+    inset 0 1px 3px rgba(0, 0, 0, 0.05); /* Ombres externe et interne */
+  background-color: white; /* Fond blanc */
+}
+
+/* Style des champs en erreur */
+.input-error {
+  border-color: #dc3545; /* Bordure rouge */
+  animation: inputErrorShake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97); /* Animation de secousse */
+}
+
+/* Animation pour les champs en erreur */
+@keyframes inputErrorShake {
+  0%, 100% { transform: translateX(0); } /* Position initiale */
+  20%, 60% { transform: translateX(-5px); } /* Déplacement à gauche */
+  40%, 80% { transform: translateX(5px); } /* Déplacement à droite */
+}
+
+/* Conteneur pour les champs de mot de passe */
+.password-input-container {
+  position: relative; /* Positionnement relatif pour le bouton de visibilité */
+  width: 100%; /* Largeur totale */
+}
+
+/* Bouton pour afficher/masquer le mot de passe */
+.password-toggle {
+  position: absolute; /* Positionnement absolu */
+  right: 12px; /* Décalage à droite */
+  top: 50%; /* Centrage vertical */
+  transform: translateY(-50%); /* Ajustement vertical */
+  background: none; /* Pas de fond */
+  border: none; /* Pas de bordure */
+  cursor: pointer; /* Curseur en main */
+  font-size: 18px; /* Taille de l'icône */
+  color: #666; /* Couleur grise */
+  transition: all 0.3s ease; /* Animation fluide */
+  padding: 5px; /* Espacement */
+  border-radius: 50%; /* Forme circulaire */
+  width: 30px; /* Largeur fixe */
+  height: 30px; /* Hauteur fixe */
+  display: flex; /* Affichage en flexbox */
+  align-items: center; /* Centrage vertical */
+  justify-content: center; /* Centrage horizontal */
+}
+
+/* Effet au survol du bouton de visibilité */
+.password-toggle:hover {
+  color: #007BFF; /* Couleur bleue */
+  background-color: rgba(0, 123, 255, 0.1); /* Fond bleu transparent */
+}
+
+/* Exigences du mot de passe */
+.password-requirements {
+  margin-top: 5px; /* Marge supérieure */
+  font-size: 0.85rem; /* Taille de police réduite */
+}
+
+/* Liste des exigences */
+.password-requirements ul {
+  list-style: none; /* Supprime les puces */
+  padding-left: 0; /* Pas de padding à gauche */
+  margin: 5px 0; /* Marges verticale */
+  display: flex; /* Affichage en flexbox */
+  flex-wrap: wrap; /* Passage à la ligne */
+  gap: 10px; /* Espacement entre les éléments */
+}
+
+/* Éléments de la liste des exigences */
+.password-requirements li {
+  display: flex; /* Affichage en flexbox */
+  align-items: center; /* Alignement vertical */
+  gap: 5px; /* Espacement entre puce et texte */
+}
+
+/* Puce personnalisée pour les exigences */
+.password-requirements li::before {
+  content: '•'; /* Symbole de puce */
+  font-weight: bold; /* Puce en gras */
+}
+
+/* Style pour les exigences validées */
+.password-requirements li.valid {
+  color: #388e3c; /* Couleur verte */
+}
+
+/* Style pour les exigences non validées */
+.password-requirements li.invalid {
+  color: #757575; /* Couleur grise */
+}
+
+/* Style des boutons */
+.account-btn {
+  padding: 12px 20px; /* Espacement intérieur */
+  border: none; /* Pas de bordure */
+  border-radius: 6px; /* Bordures arrondies */
+  font-weight: 600; /* Texte en gras */
+  font-size: 1rem; /* Taille de police */
+  cursor: pointer; /* Curseur en main */
+  transition: all 0.4s ease; /* Animation fluide */
+  display: flex; /* Affichage en flexbox */
+  align-items: center; /* Alignement vertical */
+  justify-content: center; /* Alignement horizontal */
+  gap: 8px; /* Espacement entre icône et texte */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Ombre portée */
+  position: relative; /* Positionnement relatif */
+  overflow: hidden; /* Masque le contenu débordant */
+}
+
+/* Bouton d'édition */
+.account-btn--edit {
+  width: 400px; /* Largeur fixe */
+  padding: 15px; /* Espacement intérieur */
+  border-radius: 12px; /* Bordures arrondies */
+  background: linear-gradient(135deg, #2196f3, #1976d2); /* Dégradé bleu */
+  color: white; /* Texte blanc */
+}
+
+/* Effet au survol du bouton d'édition */
+.account-btn--edit:hover {
+  background: linear-gradient(135deg, #1976d2, #1565c0); /* Dégradé plus foncé */
+  transform: translateY(-2px); /* Déplacement vers le haut */
+  box-shadow: 0 7px 14px rgba(0, 0, 0, 0.15); /* Ombre plus prononcée */
+}
+
+/* Bouton de sauvegarde */
+.account-btn--save {
+  background: linear-gradient(135deg, #276829, #388e3c); /* Dégradé vert */
+  color: white; /* Texte blanc */
+  width: 400px; /* Largeur fixe */
+}
+
+/* Effet au survol du bouton de sauvegarde */
+.account-btn--save:hover {
+  background: linear-gradient(135deg, #1976d2, #1565c0); /* Dégradé bleu (erreur dans le CSS original, devrait être vert) */
+  transform: translateY(-2px); /* Déplacement vers le haut */
+  box-shadow: 0 7px 14px rgba(0, 0, 0, 0.15); /* Ombre plus prononcée */
+}
+
+/* Bouton d'annulation */
+.account-btn--cancel {
+  width: 400px; /* Largeur fixe */
+  border-radius: 12px; /* Bordures arrondies */
+  background: linear-gradient(135deg, #b24a4a, #c84747); /* Dégradé rouge */
+  color: #ffffff; /* Texte blanc */
+}
+
+/* Effet au survol du bouton d'annulation */
+.account-btn--cancel:hover {
+  background: linear-gradient(135deg, #d2a0a0, #ec8585); /* Dégradé plus clair */
+  transform: translateY(-2px); /* Déplacement vers le haut */
+  box-shadow: 0 7px 14px rgba(0, 0, 0, 0.15); /* Ombre plus prononcée */
+}
+
+/* Conteneur des actions du formulaire */
+.form-actions {
+  display: flex; /* Affichage en flexbox */
+  gap: 15px; /* Espacement entre les boutons */
+  margin-top: 20px; /* Marge supérieure */
+}
+
+/* Messages d'erreur */
+.error-message {
+  color: #d32f2f; /* Couleur rouge */
+  font-size: 0.85rem; /* Taille de police réduite */
+  margin-top: 5px; /* Marge supérieure */
+  display: flex; /* Affichage en flexbox */
+  align-items: center; /* Alignement vertical */
+  gap: 3px; /* Espacement entre icône et texte */
+  animation: fadeIn 0.3s ease; /* Animation d'apparition */
+}
+
+/* Animation d'apparition */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); } /* Début : invisible et décalé */
+  to { opacity: 1; transform: translateY(0); } /* Fin : visible */
+}
+
+/* Icône d'erreur */
+.error-icon {
+  font-weight: bold; /* Texte en gras */
+}
+
+/* Messages d'alerte (succès ou erreur) */
+.account-alert {
+  padding: 12px 15px; /* Espacement intérieur */
+  border-radius: 6px; /* Bordures arrondies */
+  margin-bottom: 20px; /* Marge inférieure */
+  font-weight: 500; /* Poids de police moyen */
+  animation: slideIn 0.5s ease-out; /* Animation de glissement */
+}
+
+/* Animation de glissement pour les alertes */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-20px); } /* Début : invisible et décalé */
+  to { opacity: 1; transform: translateY(0); } /* Fin : visible */
+}
+
+/* Alerte d'erreur */
+.account-alert--error {
+  background-color: #ffebee; /* Fond rose clair */
+  color: #d32f2f; /* Texte rouge */
+  border-left: 4px solid #f44336; /* Bordure gauche rouge */
+}
+
+/* Alerte de succès */
+.account-alert--success {
+  background-color: #e8f5e9; /* Fond vert clair */
+  color: #388e3c; /* Texte vert */
+  border-left: 4px solid #4caf50; /* Bordure gauche verte */
+  animation: fadeInUp 0.5s ease-out; /* Animation d'apparition */
+}
+
+/* Animation d'apparition vers le haut */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); } /* Début : invisible et décalé */
+  to { opacity: 1; transform: translateY(0); } /* Fin : visible */
+}
+
+/* Message de confirmation (non utilisé dans le JSX actuel) */
+.account-confirmation {
+  position: fixed; /* Positionnement fixe */
+  top: 50%; left: 50%; /* Centrage */
+  transform: translate(-50%, -50%); /* Ajustement pour centrage précis */
+  background-color: rgba(0, 0, 0, 0.8); /* Fond noir semi-transparent */
+  color: white; /* Texte blanc */
+  padding: 20px 30px; /* Espacement intérieur */
+  border-radius: 8px; /* Bordures arrondies */
+  z-index: 1000; /* Au-dessus des autres éléments */
+  animation: fadeInOut 1.5s ease-in-out; /* Animation d'apparition/disparition */
+}
+
+/* Animation pour la confirmation */
+@keyframes fadeInOut {
+  0% { opacity: 0; } /* Début : invisible */
+  20% { opacity: 1; } /* Apparition */
+  80% { opacity: 1; } /* Maintien */
+  100% { opacity: 0; } /* Disparition */
+}
+
+/* Superposition pour la boîte de dialogue de confirmation */
+.confirmation-dialog-overlay {
+  position: fixed; /* Positionnement fixe */
+  top: 0; left: 0; right: 0; bottom: 0; /* Étend à toute la fenêtre */
+  background-color: rgba(0, 0, 0, 0.5); /* Fond semi-transparent */
+  display: flex; /* Affichage en flexbox */
+  justify-content: center; /* Centrage horizontal */
+  align-items: center; /* Centrage vertical */
+  z-index: 999; /* Derrière la boîte de dialogue */
+}
+
+/* Boîte de dialogue de confirmation */
+.confirmation-dialog {
+  background-color: white; /* Fond blanc */
+  padding: 25px; /* Espacement intérieur */
+  border-radius: 8px; /* Bordures arrondies */
+  max-width: 400px; /* Largeur maximale */
+  width: 90%; /* Largeur responsive */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); /* Ombre portée */
+  animation: popIn 0.3s ease-out; /* Animation d'apparition */
+}
+
+/* Animation d'apparition pour la boîte de dialogue */
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.9); } /* Début : invisible et réduit */
+  to { opacity: 1; transform: scale(1); } /* Fin : visible et taille normale */
+}
+
+/* Titre de la boîte de dialogue */
+.confirmation-dialog h3 {
+  margin-top: 0; /* Pas de marge supérieure */
+  color: #1565c0; /* Couleur bleue */
+}
+
+/* Paragraphe de la boîte de dialogue */
+.confirmation-dialog p {
+  margin-bottom: 20px; /* Marge inférieure */
+}
+
+/* Conteneur des boutons de la boîte de dialogue */
+.confirmation-dialog-actions {
+  display: flex; /* Affichage en flexbox */
+  justify-content: flex-end; /* Alignement à droite */
+  gap: 10px; /* Espacement entre les boutons */
+}
+
+/* Style des boutons de confirmation */
+.confirmation-btn {
+  padding: 8px 16px; /* Espacement intérieur */
+  border: none; /* Pas de bordure */
+  border-radius: 4px; /* Bordures arrondies */
+  cursor: pointer; /* Curseur en main */
+  font-weight: 500; /* Poids de police moyen */
+  transition: all 0.3s ease; /* Animation fluide */
+}
+
+/* Bouton de confirmation */
+.confirmation-btn--confirm {
+  background: linear-gradient(135deg, #2196f3, #1976d2); /* Dégradé bleu */
+  color: white; /* Texte blanc */
+}
+
+/* Effet au survol du bouton de confirmation */
+.confirmation-btn--confirm:hover {
+  background: linear-gradient(135deg, #1976d2, #1565c0); /* Dégradé plus foncé */
+}
+
+/* Bouton d'annulation */
+.confirmation-btn--cancel {
+  background: linear-gradient(135deg, #f5f5f5, #e0e0e0); /* Dégradé gris */
+  color: #757575; /* Texte gris */
+}
+
+/* Effet au survol du bouton d'annulation */
+.confirmation-btn--cancel:hover {
+  background: linear-gradient(135deg, #e0e0e0, #bdbdbd); /* Dégradé plus foncé */
+}
+.account-btn account-btn--edit{
+  margin-left: 180px;
+}
+/* Spinner de chargement */
+.spinner {
+  display: inline-block; /* Affichage en ligne */
+  width: 16px; /* Largeur */
+  height: 16px; /* Hauteur */
+  border: 2px solid rgba(255, 255, 255, 0.3); /* Bordure semi-transparente */
+  border-radius: 50%; /* Forme circulaire */
+  border-top-color: white; /* Bordure supérieure blanche */
+  animation: spin 1s ease-in-out infinite; /* Animation de rotation */
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.3); /* Ombre légère */
+}
+
+/* Animation de rotation pour le spinner */
+@keyframes spin {
+  to { transform: rotate(360deg); } /* Rotation complète */
+}
+
+/* Styles responsifs pour écrans jusqu'à 768px */
+@media (max-width: 768px) {
+  .account-content {
+    width: 95%; /* Largeur presque totale */
+    padding: 20px 15px; /* Espacement réduit */
+    height: auto; /* Hauteur automatique */
+    max-height: 85vh; /* Hauteur maximale */
+  }
+ 
+  .detail-row,
+  .form-row {
+    flex-direction: column; /* Organisation en colonne */
+    gap: 10px; /* Espacement réduit */
+  }
+ 
+  .form-actions {
+    flex-direction: column; /* Boutons en colonne */
+  }
+ 
+  .account-btn {
+    width: 100%; /* Largeur totale */
+  }
+}

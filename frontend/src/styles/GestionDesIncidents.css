@@ -1,0 +1,352 @@
+/* Variables globales pour les couleurs, polices et autres styles réutilisables */
+:root {
+  --primary-color: #4361ee; /* Couleur principale (bleu) */
+  --primary-hover: #3a56d4; /* Couleur principale au survol */
+  --secondary-color: #3f37c9; /* Couleur secondaire (bleu-violet) */
+  --danger-color: #f72585; /* Couleur pour les actions dangereuses (rose) */
+  --warning-color: #f8961e; /* Couleur pour les avertissements (orange) */
+  --success-color: #4cc9f0; /* Couleur pour les succès (cyan) */
+  --dark-color: #1a1a2e; /* Couleur sombre pour le texte ou fonds */
+  --light-color: #f8f9fa; /* Couleur claire pour les fonds */
+  --gray-color: #6c757d; /* Couleur grise pour les éléments neutres */
+  --light-gray: #e9ecef; /* Couleur gris clair pour les bordures ou fonds */
+  --border-radius: 8px; /* Rayon de bordure pour les éléments arrondis */
+  --box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); /* Ombre portée pour les éléments */
+  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Transition fluide pour les animations */
+  --font-main: 'Segoe UI', 'Roboto', 'Oxygen', sans-serif; /* Police principale */
+  --blue-bg: #1e88e5; /* Fond bleu principal */
+  --blue-light: #e3f2fd; /* Bleu clair pour les lignes du tableau */
+  --blue-dark: #1565c0; /* Bleu foncé pour certains éléments */
+}
+
+/* Conteneur principal pour la page des incidents */
+.Container-Incidents {
+  font-family: var(--font-main); /* Utilise la police principale */
+  color: var(--dark-color); /* Couleur du texte sombre */
+  line-height: 1.6; /* Hauteur de ligne pour la lisibilité */
+  padding: 20px; /* Espacement intérieur */
+  width: 1520px; /* Largeur fixe du conteneur */
+  margin-top: 70px; /* Marge supérieure pour la barre de navigation */
+  margin-left: 10px; /* Marge à gauche */
+  height: 90vh; /* Hauteur de 90% de la fenêtre */
+  display: flex; /* Affichage en flexbox */
+  flex-direction: column; /* Organisation en colonne */
+}
+
+/* Contenu défilant pour la page */
+.scrollable-content {
+  flex: 1; /* Prend tout l'espace disponible */
+  display: flex; /* Affichage en flexbox */
+  flex-direction: column; /* Organisation en colonne */
+}
+
+/* Conteneur du tableau avec défilement vertical */
+.table-container-wrapper {
+  flex: 1; /* Prend tout l'espace disponible */
+  max-height: 75vh; /* Hauteur maximale de 75% de la fenêtre */
+  overflow-y: auto; /* Défilement vertical si nécessaire */
+  margin: 30px 0; /* Marges verticale */
+  border-radius: var(--border-radius); /* Bordures arrondies */
+  box-shadow: var(--box-shadow); /* Ombre portée */
+  background-color: white; /* Fond blanc */
+  position: relative; /* Positionnement relatif pour les éléments enfants */
+}
+
+/* Style de la barre de défilement */
+.table-container-wrapper::-webkit-scrollbar {
+  width: 8px; /* Largeur de la barre de défilement */
+  height: 8px; /* Hauteur pour la barre horizontale */
+}
+
+.table-container-wrapper::-webkit-scrollbar-track {
+  background: var(--light-gray); /* Fond de la piste de défilement */
+  border-radius: 0 0 var(--border-radius) var(--border-radius); /* Bordures arrondies en bas */
+}
+
+.table-container-wrapper::-webkit-scrollbar-thumb {
+  background: var(--primary-color); /* Couleur de la poignée */
+  border-radius: 4px; /* Bordures arrondies */
+}
+
+.table-container-wrapper::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-hover); /* Couleur au survol */
+}
+
+/* Styles du tableau */
+.table {
+  width: 100%; /* Largeur totale */
+  border-collapse: collapse; /* Fusionne les bordures des cellules */
+  min-width: 100%; /* Largeur minimale pour éviter la compression */
+}
+
+.table thead th {
+  position: sticky; /* En-tête fixe lors du défilement */
+  top: 0; /* Collé en haut */
+  z-index: 10; /* Au-dessus des autres éléments */
+  background-color: var(--dark-color); /* Fond sombre */
+  color: white; /* Texte blanc */
+  padding: 15px; /* Espacement intérieur */
+  text-align: left; /* Alignement du texte à gauche */
+}
+
+.table tbody tr {
+  transition: var(--transition); /* Animation fluide pour les interactions */
+}
+
+.table tbody tr:nth-child(even) {
+  background-color: #f8f9fa; /* Fond clair pour les lignes paires */
+}
+
+.table tbody tr:hover {
+  background-color: #f1f1f1; /* Fond au survol */
+}
+
+.table td {
+  padding: 12px 15px; /* Espacement intérieur des cellules */
+  border-bottom: 1px solid #eee; /* Bordure inférieure légère */
+  vertical-align: middle; /* Alignement vertical au centre */
+}
+
+/* Styles des boutons d'action */
+.actions {
+  display: flex; /* Affichage en flexbox */
+  gap: 8px; /* Espacement entre les boutons */
+  flex-wrap: wrap; /* Passage à la ligne si nécessaire */
+}
+
+.button {
+  background-color: var(--primary-color); /* Couleur de fond principale */
+  color: white; /* Texte blanc */
+  border: none; /* Pas de bordure */
+  padding: 8px 16px; /* Espacement intérieur */
+  border-radius: var(--border-radius); /* Bordures arrondies */
+  cursor: pointer; /* Curseur en main */
+  font-size: 0.9rem; /* Taille de police */
+  font-weight: 500; /* Poids de la police */
+  transition: var(--transition); /* Animation fluide */
+  white-space: nowrap; /* Empêche le retour à la ligne */
+}
+
+.button:hover {
+  transform: translateY(-2px); /* Déplacement vers le haut au survol */
+  box-shadow: var(--box-shadow); /* Ombre portée au survol */
+}
+
+.button-ajouter {
+  background-color: var(--secondary-color); /* Couleur secondaire pour le bouton d'ajout */
+  align-self: flex-start; /* Alignement au début */
+  margin: 10px 0; /* Marges verticale */
+}
+
+.button--modifier {
+  background-color: var(--primary-color); /* Couleur principale pour le bouton de modification */
+}
+
+.button-supprimer {
+  background-color: var(--danger-color); /* Couleur danger pour le bouton de suppression */
+}
+
+.button-accepter {
+  background-color: var(--warning-color); /* Couleur avertissement pour le bouton d'acceptation */
+}
+
+/* Indicateurs de gravité */
+.gravite-faible {
+  color: #4cc9f0; /* Couleur cyan pour gravité faible */
+  font-weight: bold; /* Texte en gras */
+}
+
+.gravite-moyenne {
+  color: #f8961e; /* Couleur orange pour gravité moyenne */
+  font-weight: bold; /* Texte en gras */
+}
+
+.gravite-élevée {
+  color: #f70a0a; /* Couleur rouge pour gravité élevée */
+  font-weight: bold; /* Texte en gras */
+}
+
+/* Formulaire */
+.form45 {
+  background-color: rgb(255, 255, 255); /* Fond blanc */
+  padding: 30px; /* Espacement intérieur */
+  border-radius: var(--border-radius); /* Bordures arrondies */
+  box-shadow: var(--box-shadow); /* Ombre portée */
+  width: 1200px; /* Largeur fixe */
+  margin: 120px auto; /* Centrage horizontal avec marge supérieure */
+  animation: fadeIn 0.5s ease-out; /* Animation d'apparition */
+  height: 80vh; /* Hauteur de 80% de la fenêtre */
+  margin-top: 4px; /* Marge supérieure supplémentaire */
+}
+
+.fieldGroup45 {
+  display: flex; /* Affichage en flexbox */
+  gap: 20px; /* Espacement entre les champs */
+  margin-bottom: 15px; /* Marge inférieure */
+  width: 1140px; /* Largeur fixe */
+}
+
+.field45 {
+  flex: 1; /* Prend tout l'espace disponible */
+  margin-bottom: 15px; /* Marge inférieure */
+}
+
+.labell {
+  display: block; /* Affichage en bloc */
+  margin-bottom: 8px; /* Marge inférieure */
+  font-weight: 100; /* Poids de police léger */
+  color: var(--dark-color); /* Couleur sombre */
+}
+
+.input {
+  width: 100%; /* Largeur totale */
+  padding: 10px 15px; /* Espacement intérieur */
+  border: 1px solid var(--light-gray); /* Bordure grise claire */
+  border-radius: var(--border-radius); /* Bordures arrondies */
+  font-size: 1rem; /* Taille de police */
+  transition: var(--transition); /* Animation fluide */
+  background-color: #b7c6f7; /* Fond bleu clair */
+}
+
+.input:focus {
+  border-color: var(--primary-color); /* Bordure bleue au focus */
+  outline: none; /* Supprime le contour par défaut */
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2); /* Ombre légère au focus */
+}
+
+textarea.input {
+  min-height: 100px; /* Hauteur minimale pour les zones de texte */
+  resize: vertical; /* Redimensionnement vertical uniquement */
+}
+
+/* Barre de recherche */
+.searchContainer-incident {
+  margin-left: 600px; /* Marge à gauche pour le positionnement */
+  margin-top: -49px; /* Ajustement vertical */
+}
+
+.searchInput {
+  margin-left: 260px; /* Marge à gauche */
+  padding: 10px 15px; /* Espacement intérieur */
+  width: 100%; /* Largeur totale */
+  max-width: 500px; /* Largeur maximale */
+  border: 1px solid #ddd; /* Bordure grise */
+  border-radius: var(--border-radius); /* Bordures arrondies */
+  font-size: 1rem; /* Taille de police */
+  transition: var(--transition); /* Animation fluide */
+}
+
+.searchInput:focus {
+  border-color: var(--primary-color); /* Bordure bleue au focus */
+  outline: none; /* Supprime le contour par défaut */
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2); /* Ombre légère au focus */
+}
+
+/* Messages de confirmation et d'erreur */
+.confirmation {
+  background-color: rgba(76, 240, 136, 0.1); /* Fond vert transparent */
+  color: #000000; /* Texte noir */
+  padding: 15px; /* Espacement intérieur */
+  border-radius: var(--border-radius); /* Bordures arrondies */
+  margin: 15px 0; /* Marges verticale */
+  text-align: center; /* Texte centré */
+  font-weight: 500; /* Poids de police moyen */
+  border-left: 4px solid var(--success-color); /* Bordure gauche verte */
+}
+
+.error {
+  background-color: rgba(247, 37, 133, 0.1); /* Fond rose transparent */
+  color: var(--danger-color); /* Texte rose */
+  padding: 15px; /* Espacement intérieur */
+  border-radius: var(--border-radius); /* Bordures arrondies */
+  margin: 15px 0; /* Marges verticale */
+  text-align: center; /* Texte centré */
+  font-weight: 500; /* Poids de police moyen */
+  border-left: 4px solid var(--danger-color); /* Bordure gauche rose */
+}
+
+/* Boutons du formulaire */
+.form-actions {
+  display: flex; /* Affichage en flexbox */
+  gap: 497px; /* Grand espacement entre les boutons */
+  margin-top: 30px; /* Marge supérieure */
+}
+
+.buttonModification {
+  width: 400px; /* Largeur fixe */
+  padding: 15px; /* Espacement intérieur */
+  border-radius: 12px; /* Bordures arrondies */
+  background: linear-gradient(135deg, #2196f3, #1976d2); /* Dégradé bleu */
+  color: white; /* Texte blanc */
+}
+
+.buttonModification:hover {
+  background: linear-gradient(135deg, #1976d2, #1565c0); /* Dégradé plus foncé au survol */
+  transform: translateY(-2px); /* Déplacement vers le haut */
+  box-shadow: 0 7px 14px rgba(0, 0, 0, 0.15); /* Ombre portée au survol */
+}
+
+.buttonAnnulers {
+  border-radius: 12px; /* Bordures arrondies */
+  width: 400px; /* Largeur fixe */
+  background: linear-gradient(135deg, #b24a4a, #c84747); /* Dégradé rouge */
+  color: #ffffff; /* Texte blanc */
+}
+
+.buttonAnnulers:hover {
+  background: linear-gradient(135deg, #d2a0a0, #ec8585); /* Dégradé plus clair au survol */
+  transform: translateY(-2px); /* Déplacement vers le haut */
+  box-shadow: 0 7px 14px rgba(0, 0, 0, 0.15); /* Ombre portée au survol */
+}
+
+/* Animation d'apparition */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); } /* Début : invisible et décalé vers le bas */
+  to { opacity: 1; transform: translateY(0); } /* Fin : visible et à sa position */
+}
+
+/* Styles responsifs pour les écrans jusqu'à 768px */
+@media (max-width: 768px) {
+  .fieldGroup45 {
+    flex-direction: column; /* Champs en colonne */
+    gap: 0; /* Supprime l'espacement entre les champs */
+  }
+
+  .actions {
+    flex-direction: column; /* Boutons en colonne */
+  }
+
+  .button {
+    width: 100%; /* Boutons en pleine largeur */
+    margin: 2px 0; /* Marges verticale */
+  }
+
+  .table td, .table th {
+    padding: 8px 10px; /* Espacement réduit */
+    font-size: 0.9rem; /* Taille de police réduite */
+  }
+
+  .table-container-wrapper {
+    max-height: 55vh; /* Hauteur maximale réduite */
+  }
+
+  .button-Rejeter-Utilisateur {
+    background-color: #d9534f; /* Couleur rouge pour le bouton de rejet */
+    color: white; /* Texte blanc */
+    border: none; /* Pas de bordure */
+    padding: 5px 10px; /* Espacement intérieur */
+    margin: 2px; /* Marge */
+    border-radius: 4px; /* Bordures arrondies */
+    cursor: pointer; /* Curseur en main */
+  }
+
+  .button-Rejeter-Utilisateur:hover {
+    background-color: #c9302c; /* Couleur plus foncée au survol */
+  }
+
+  .no-incidents {
+    text-align: center; /* Texte centré */
+    padding: 20px; /* Espacement intérieur */
+    color: #666; /* Couleur grise */
+  }
+}

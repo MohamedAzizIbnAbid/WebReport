@@ -1,0 +1,573 @@
+/* GestionUtilisateurs.css */
+
+/* Définition des variables CSS pour réutilisation des couleurs, tailles, etc. */
+:root {
+  --primary-color: #4361ee; /* Couleur principale (bleu) */
+  --primary-hover: #3a56d4; /* Couleur principale au survol */
+  --secondary-color: #3f37c9; /* Couleur secondaire */
+  --danger-color: #f72585; /* Couleur pour les actions dangereuses (ex. suppression) */
+  --warning-color: #f8961e; /* Couleur pour les avertissements */
+  --success-color: #4cc9f0; /* Couleur pour les actions réussies */
+  --dark-color: #1a1a2e; /* Couleur sombre pour le texte ou fonds */
+  --light-color: #f8f9fa; /* Couleur claire pour les fonds */
+  --gray-color: #6c757d; /* Couleur grise pour les éléments secondaires */
+  --light-gray: #e9ecef; /* Gris clair pour les bordures ou fonds */
+  --border-radius: 8px; /* Rayon de bordure pour les éléments arrondis */
+  --box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); /* Ombre portée pour les éléments */
+  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Transition fluide pour les animations */
+  --font-main: 'Segoe UI', 'Roboto', 'Oxygen', sans-serif; /* Police principale */
+  --blue-bg: #1e88e5; /* Fond bleu principal */
+  --blue-light: #e3f2fd; /* Bleu clair pour les lignes du tableau */
+  --blue-dark: #1565c0; /* Bleu foncé pour certains éléments */
+}
+
+/* Styles pour les icônes */
+.icon {
+  margin-right: 8px; /* Espace à droite de l'icône */
+  color: #555; /* Couleur des icônes */
+  vertical-align: middle; /* Alignement vertical avec le texte */
+}
+
+.button-icon {
+  margin-right: 8px; /* Espace à droite de l'icône dans les boutons */
+  vertical-align: middle; /* Alignement vertical */
+}
+
+.search-icon {
+  position: absolute; /* Positionnement absolu pour l'icône de recherche */
+  left: 10px; /* Distance depuis la gauche */
+  top: 50%; /* Centrage vertical */
+  transform: translateY(-50%); /* Ajustement précis du centrage */
+  color: #777; /* Couleur de l'icône de recherche */
+}
+
+/* Styles pour les popups de confirmation */
+.confirmation-dialog-overlay {
+  position: fixed; /* Position fixe pour couvrir toute la page */
+  top: 0; left: 0; right: 0; bottom: 0; /* Couvre toute la fenêtre */
+  background-color: rgba(0, 0, 0, 0.5); /* Fond semi-transparent */
+  display: flex; /* Centrage du contenu */
+  justify-content: center; /* Centrage horizontal */
+  align-items: center; /* Centrage vertical */
+  z-index: 1000; /* Priorité d'affichage élevée */
+}
+
+.confirmation-dialog {
+  background-color: white; /* Fond blanc pour la boîte de dialogue */
+  padding: 20px; /* Espacement interne */
+  border-radius: 8px; /* Coins arrondis */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Ombre légère */
+  max-width: 400px; /* Largeur maximale */
+  width: 100%; /* Prend toute la largeur disponible jusqu'à max-width */
+}
+
+.confirmation-dialog h3 {
+  margin-top: 0; /* Supprime la marge supérieure */
+  color: #333; /* Couleur du titre */
+}
+
+.confirmation-dialog p {
+  margin-bottom: 20px; /* Espacement sous le texte */
+  color: #666; /* Couleur du texte */
+}
+
+.confirmation-dialog-field {
+  margin-bottom: 20px; /* Espacement sous les champs */
+}
+
+.confirmation-dialog-field label {
+  display: block; /* Affiche le label sur une nouvelle ligne */
+  margin-bottom: 5px; /* Espacement sous le label */
+  font-weight: 500; /* Texte en gras */
+}
+
+.confirmation-dialog-field textarea {
+  width: 100%; /* Prend toute la largeur */
+  padding: 8px; /* Espacement interne */
+  border: 1px solid #ddd; /* Bordure légère */
+  border-radius: 4px; /* Coins arrondis */
+  min-height: 80px; /* Hauteur minimale du textarea */
+}
+
+.confirmation-dialog-actions {
+  display: flex; /* Disposition en ligne des boutons */
+  justify-content: flex-end; /* Alignement à droite */
+  gap: 10px; /* Espacement entre les boutons */
+}
+
+.confirmation-btn {
+  padding: 8px 16px; /* Espacement interne des boutons */
+  border: none; /* Pas de bordure */
+  border-radius: 4px; /* Coins arrondis */
+  cursor: pointer; /* Curseur en main au survol */
+  font-weight: 500; /* Texte en gras */
+}
+
+.confirmation-btn--confirm {
+  background-color: #4CAF50; /* Couleur verte pour confirmer */
+  color: white; /* Texte blanc */
+}
+
+.confirmation-btn--confirm:hover {
+  background-color: #45a049; /* Couleur au survol */
+}
+
+.confirmation-btn--confirm:disabled {
+  background-color: #cccccc; /* Couleur pour bouton désactivé */
+  cursor: not-allowed; /* Curseur interdit */
+}
+
+.confirmation-btn--cancel {
+  background-color: #f44336; /* Couleur rouge pour annuler */
+  color: white; /* Texte blanc */
+}
+
+.confirmation-btn--cancel:hover {
+  background-color: #d32f2f; /* Couleur au survol */
+}
+
+.searchContainer-utilisateur input {
+  padding-left: 35px; /* Espace à gauche pour l'icône de recherche */
+}
+
+/* Conteneur principal de la page */
+.container-Utilisateurs {
+  font-family: var(--font-main); /* Utilise la police principale */
+  color: var(--dark-color); /* Couleur du texte */
+  line-height: 1.6; /* Hauteur de ligne pour lisibilité */
+  padding: 20px; /* Espacement interne */
+  width: 1500px; /* Largeur fixe */
+  margin: 0 auto; /* Centrage horizontal */
+  height: 90vh; /* Hauteur relative à la fenêtre */
+  margin-top: 70px; /* Espace au-dessus pour la barre de navigation */
+}
+
+/* En-tête avec actions */
+.header-actions {
+  display: flex; /* Disposition en ligne */
+  justify-content: space-between; /* Espace entre les éléments */
+  align-items: center; /* Alignement vertical */
+  margin-bottom: 20px; /* Espacement sous l'en-tête */
+  flex-wrap: wrap; /* Passage à la ligne si nécessaire */
+  gap: 5px; /* Espacement entre les éléments */
+}
+
+/* Styles généraux pour les boutons */
+.button {
+  padding: 12px 20px; /* Espacement interne */
+  border: none; /* Pas de bordure */
+  border-radius: 6px; /* Coins arrondis */
+  font-weight: 600; /* Texte en gras */
+  font-size: 1rem; /* Taille de police */
+  cursor: pointer; /* Curseur en main */
+  transition: all 0.4s ease; /* Animation fluide */
+  display: flex; /* Alignement des icônes et texte */
+  align-items: center; /* Centrage vertical */
+  justify-content: center; /* Centrage horizontal */
+  gap: 8px; /* Espacement entre icône et texte */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Ombre légère */
+  position: relative; /* Positionnement relatif pour effets */
+  overflow: hidden; /* Masque les débordements */
+}
+
+.button:hover {
+  background-color: var(--primary-hover); /* Couleur au survol */
+  transform: translateY(-2px); /* Léger déplacement vers le haut */
+  box-shadow: var(--box-shadow); /* Ombre plus prononcée */
+}
+
+.button--Modifier {
+  width: 400px; /* Largeur fixe */
+  padding: 15px; /* Espacement interne */
+  border-radius: 12px; /* Coins arrondis */
+  background: linear-gradient(135deg, #2196f3, #1976d2); /* Dégradé bleu */
+  color: white; /* Texte blanc */
+}
+
+.button--Modifier:hover {
+  background: linear-gradient(135deg, #1976d2, #1565c0); /* Dégradé au survol */
+  transform: translateY(-2px); /* Déplacement vers le haut */
+  box-shadow: 0 7px 14px rgba(0, 0, 0, 0.15); /* Ombre plus marquée */
+}
+
+.button----Annuler {
+  border-radius: 12px; /* Coins arrondis */
+  width: 400px; /* Largeur fixe */
+  background: linear-gradient(135deg, #b24a4a, #c84747); /* Dégradé rouge */
+  color: #ffffff; /* Texte blanc */
+}
+
+.button----Annuler:hover {
+  background: linear-gradient(135deg, #d2a0a0, #ec8585); /* Dégradé au survol */
+  transform: translateY(-2px); /* Déplacement vers le haut */
+  box-shadow: 0 7px 14px rgba(0, 0, 0, 0.15); /* Ombre plus marquée */
+}
+
+.button--modifier {
+  background-color: #8585eb; /* Couleur de fond pour modifier */
+  padding: 6px 12px; /* Espacement interne */
+  font-size: 0.9rem; /* Taille de police */
+  margin: 2px; /* Marge externe */
+  border-radius: 5px; /* Coins arrondis */
+}
+
+.button-supprimer {
+  background-color: var(--danger-color); /* Couleur pour supprimer */
+  padding: 6px 12px; /* Espacement interne */
+  font-size: 0.9rem; /* Taille de police */
+  margin: 2px; /* Marge externe */
+  border-radius: 5px; /* Coins arrondis */
+}
+
+.button-Rejeter-Utilisateur {
+  background-color: #979c66; /* Couleur pour rejeter */
+  padding: 6px 22px; /* Espacement interne */
+  font-size: 0.9rem; /* Taille de police */
+  margin: 2px; /* Marge externe */
+  border-radius: 5px; /* Coins arrondis */
+}
+
+.button-accepter {
+  background-color: #42ba60; /* Couleur pour accepter */
+  padding: 6px 12px; /* Espacement interne */
+  font-size: 0.9rem; /* Taille de police */
+  margin: 2px; /* Marge externe */
+  border-radius: 5px; /* Coins arrondis */
+}
+
+.buttonGroup {
+  display: flex; /* Disposition en ligne */
+  justify-content: center; /* Centrage horizontal */
+  gap: 540px; /* Grand espace entre les boutons */
+  margin-top: 40px; /* Marge supérieure */
+}
+
+/* Styles pour le formulaire */
+.form {
+  background-color: rgb(255, 255, 255); /* Fond blanc */
+  padding: 30px; /* Espacement interne */
+  border-radius: var(--border-radius); /* Coins arrondis */
+  box-shadow: var(--box-shadow); /* Ombre portée */
+  width: 1200px; /* Largeur fixe */
+  margin: 120px auto; /* Centrage horizontal avec marge supérieure */
+  animation: fadeIn 0.5s ease-out; /* Animation d'apparition */
+  height: 80vh; /* Hauteur relative */
+  margin-top: 4px; /* Ajustement de la marge supérieure */
+}
+
+.form-title {
+  color: #007BFF; /* Couleur bleue pour le titre */
+  text-align: center; /* Centrage du texte */
+  margin-bottom: 30px; /* Espacement sous le titre */
+  font-size: 24px; /* Taille de police */
+  margin-top: -20px; /* Ajustement de la marge supérieure */
+  position: relative; /* Positionnement relatif pour l'élément ::after */
+  letter-spacing: -0.5px; /* Espacement des lettres */
+  text-shadow: 0 2px 4px rgba(0, 123, 255, 0.2); /* Ombre du texte */
+}
+
+.form-title::after {
+  content: ''; /* Élément décoratif */
+  display: block; /* Affiche sur une nouvelle ligne */
+  width: 60px; /* Largeur de la ligne */
+  height: 3px; /* Hauteur de la ligne */
+  background: linear-gradient(to right, #007BFF, #00a8ff); /* Dégradé bleu */
+  margin: 10px auto 0; /* Centrage avec marge */
+  border-radius: 2px; /* Coins arrondis */
+  box-shadow: 0 2px 5px rgba(0, 123, 255, 0.3); /* Ombre légère */
+}
+
+.fieldGroup-- {
+  display: flex; /* Disposition en ligne */
+  gap: 20px; /* Espacement entre les champs */
+  margin-bottom: 15px; /* Espacement sous le groupe */
+}
+
+.field {
+  flex: 1; /* Prend l'espace disponible */
+  margin-bottom: 15px; /* Espacement sous le champ */
+}
+
+.label, .label-matricule, .label-nom {
+  display: block; /* Affiche sur une nouvelle ligne */
+  margin-bottom: 8px; /* Espacement sous le label */
+  font-weight: 500; /* Texte en gras */
+  color: var(--dark-color); /* Couleur sombre */
+}
+
+.input, .input-matricule, .input-nom-utilisateur {
+  width: 100%; /* Prend toute la largeur */
+  background-color: #b7c6f7; /* Fond bleu clair */
+  padding: 10px 15px; /* Espacement interne */
+  border: 1px solid var(--light-gray); /* Bordure légère */
+  border-radius: var(--border-radius); /* Coins arrondis */
+  font-size: 1rem; /* Taille de police */
+  transition: var(--transition); /* Animation fluide */
+}
+
+.searchContainer-utilisateur {
+  margin-right: 260px; /* Marge à droite */
+  margin-top: -9px; /* Ajustement de la marge supérieure */
+}
+
+.input:focus, .input-matricule:focus, .input-nom-utilisateur:focus {
+  border-color: var(--primary-color); /* Bordure bleue au focus */
+  outline: none; /* Supprime le contour par défaut */
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2); /* Ombre au focus */
+}
+
+/* Barre de recherche */
+.searchContainer {
+  flex: 1; /* Prend l'espace disponible */
+  max-width: 400px; /* Largeur maximale */
+  min-width: 250px; /* Largeur minimale */
+}
+
+.searchInput {
+  padding: 10px 15px; /* Espacement interne */
+  width: 100%; /* Prend toute la largeur */
+  border: 1px solid #ddd; /* Bordure légère */
+  border-radius: var(--border-radius); /* Coins arrondis */
+  font-size: 1rem; /* Taille de police */
+  transition: var(--transition); /* Animation fluide */
+}
+
+.searchInput:focus {
+  border-color: var(--primary-color); /* Bordure bleue au focus */
+  outline: none; /* Supprime le contour par défaut */
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2); /* Ombre au focus */
+}
+
+/* Conteneur du tableau avec défilement */
+.table-scroll-container {
+  overflow-x: auto; /* Défilement horizontal */
+  background-color: white; /* Fond blanc */
+  border-radius: var(--border-radius); /* Coins arrondis */
+  box-shadow: var(--box-shadow); /* Ombre portée */
+  max-height: 75vh; /* Hauteur maximale */
+  overflow-y: auto; /* Défilement vertical */
+  position: relative; /* Positionnement relatif */
+  margin-top: 40px; /* Marge supérieure */
+}
+
+.table-scroll-container::-webkit-scrollbar {
+  width: 8px; /* Largeur de la barre de défilement */
+  height: 8px; /* Hauteur de la barre horizontale */
+}
+
+.table-scroll-container::-webkit-scrollbar-track {
+  background: var(--light-gray); /* Fond de la barre de défilement */
+  border-radius: 0 0 var(--border-radius) var(--border-radius); /* Coins arrondis */
+}
+
+.table-scroll-container::-webkit-scrollbar-thumb {
+  background: var(--primary-color); /* Couleur de la barre */
+  border-radius: 4px; /* Coins arrondis */
+}
+
+.table-scroll-container::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-hover); /* Couleur au survol */
+}
+
+.table {
+  width: 100%; /* Prend toute la largeur */
+  border-collapse: collapse; /* Fusionne les bordures */
+  min-width: 1000px; /* Largeur minimale */
+  margin-top: 4px; /* Marge supérieure */
+}
+
+.table thead th {
+  position: sticky; /* Fixe l'en-tête en haut */
+  top: 0; /* Position en haut */
+  background-color: var(--dark-color); /* Fond sombre */
+  color: white; /* Texte blanc */
+  z-index: 10; /* Priorité d'affichage */
+}
+
+.th, .td {
+  padding: 12px 15px; /* Espacement interne */
+  text-align: left; /* Alignement à gauche */
+  border-bottom: 1px solid #eee; /* Bordure inférieure */
+}
+
+.tr:nth-child(even) {
+  background-color: #f8f9fa; /* Fond gris clair pour les lignes paires */
+}
+
+.tr:hover {
+  background-color: #f1f1f1; /* Fond au survol */
+}
+
+.no-data {
+  text-align: center; /* Centrage du texte */
+  padding: 20px; /* Espacement interne */
+}
+
+.actions {
+  display: flex; /* Disposition en ligne */
+  flex-wrap: wrap; /* Passage à la ligne si nécessaire */
+  gap: 5px; /* Espacement entre les boutons */
+}
+
+/* Styles pour les messages d'erreur */
+.error {
+  background-color: rgba(247, 37, 133, 0.1); /* Fond rose clair */
+  color: var(--danger-color); /* Couleur du texte */
+  padding: 15px; /* Espacement interne */
+  border-radius: var(--border-radius); /* Coins arrondis */
+  margin: 15px 0; /* Marges verticales */
+  text-align: center; /* Centrage du texte */
+}
+
+/* Animation d'apparition */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); } /* Départ : invisible et décalé */
+  to { opacity: 1; transform: translateY(0); } /* Arrivée : visible et en place */
+}
+
+/* Notification pour nouvelle demande de compte */
+.notification-alert {
+  position: fixed; /* Position fixe */
+  top: 80px; /* Sous la barre de navigation */
+  right: 20px; /* Marge à droite */
+  background-color: #28a745; /* Fond vert pour notification positive */
+  color: #ffffff; /* Texte blanc */
+  padding: 16px 24px; /* Espacement interne */
+  border-radius: 8px; /* Coins arrondis */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Ombre portée */
+  z-index: 2000; /* Priorité d'affichage élevée */
+  min-width: 250px; /* Largeur minimale */
+  max-width: 400px; /* Largeur maximale */
+  display: flex; /* Disposition en ligne */
+  align-items: center; /* Centrage vertical */
+  justify-content: space-between; /* Espace entre les éléments */
+  transition: opacity 0.3s ease, transform 0.3s ease; /* Animation fluide */
+  transform: translateY(0); /* Position initiale */
+  opacity: 1; /* Visible */
+}
+
+.notification-alert:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2); /* Ombre plus marquée au survol */
+}
+
+.notification-content {
+  display: flex; /* Disposition en ligne */
+  align-items: center; /* Centrage vertical */
+  justify-content: space-between; /* Espace entre les éléments */
+  width: 100%; /* Prend toute la largeur */
+  gap: 12px; /* Espacement entre les éléments */
+}
+
+.notification-content span {
+  font-size: 1rem; /* Taille de police */
+  font-weight: 500; /* Texte en gras */
+}
+
+.notification-timestamp {
+  font-size: 0.85rem; /* Taille de police plus petite */
+  font-weight: 400; /* Texte normal */
+  opacity: 0.85; /* Légère transparence */
+}
+
+.notification-dismiss {
+  background: none; /* Pas de fond */
+  border: none; /* Pas de bordure */
+  color: #ffffff; /* Couleur blanche */
+  cursor: pointer; /* Curseur en main */
+  font-size: 1.2rem; /* Taille de police */
+  padding: 4px; /* Espacement interne */
+  display: flex; /* Disposition en ligne */
+  align-items: center; /* Centrage vertical */
+  justify-content: center; /* Centrage horizontal */
+  transition: color 0.2s ease; /* Animation de couleur */
+}
+
+.notification-dismiss:hover {
+  color: #e0e0e0; /* Couleur au survol */
+}
+
+/* Animation pour l'apparition des notifications */
+@keyframes slideIn {
+  from {
+    transform: translateY(-20px); /* Départ : décalé vers le haut */
+    opacity: 0; /* Invisible */
+  }
+  to {
+    transform: translateY(0); /* Arrivée : en place */
+    opacity: 1; /* Visible */
+  }
+}
+
+.notification-alert {
+  animation: slideIn 0.3s ease-out forwards; /* Applique l'animation */
+}
+
+/* Responsive : ajustements pour écrans plus petits */
+@media (max-width: 600px) {
+  .notification-alert {
+    top: 70px; /* Ajustement sous la barre de navigation */
+    right: 10px; /* Marge à droite */
+    left: 10px; /* Marge à gauche */
+    min-width: auto; /* Pas de largeur minimale */
+    max-width: calc(100% - 20px); /* Largeur adaptée */
+    padding: 12px 16px; /* Espacement interne réduit */
+  }
+
+  .notification-content span {
+    font-size: 0.95rem; /* Taille de police réduite */
+  }
+
+  .notification-timestamp {
+    font-size: 0.75rem; /* Taille de police encore plus petite */
+  }
+
+  .notification-dismiss {
+    font-size: 1rem; /* Taille de police réduite */
+  }
+}
+
+@media (max-width: 768px) {
+  .form {
+    padding: 20px; /* Espacement interne réduit */
+    margin: 15px; /* Marges réduites */
+  }
+ 
+  .fieldGroup-- {
+    flex-direction: column; /* Disposition en colonne */
+    gap: 0; /* Pas d'espacement */
+  }
+ 
+  .buttonGroup {
+    flex-direction: column; /* Disposition en colonne */
+  }
+ 
+  .button--modifier,
+  .button-supprimer,
+  .button-accepter {
+    width: 100%; /* Prend toute la largeur */
+    margin: 3px 0; /* Marges verticales */
+  }
+ 
+  .header-actions {
+    flex-direction: column; /* Disposition en colonne */
+    align-items: stretch; /* Étire les éléments */
+  }
+ 
+  .searchContainer {
+    max-width: 100%; /* Prend toute la largeur */
+  }
+ 
+  .button-Rejeter-Utilisateur {
+    background-color: #4f9dd9; /* Couleur pour rejeter */
+    color: white; /* Texte blanc */
+    border: none; /* Pas de bordure */
+    padding: 5px 10px; /* Espacement interne */
+    margin: 2px; /* Marge externe */
+    border-radius: 4px; /* Coins arrondis */
+    cursor: pointer; /* Curseur en main */
+  }
+ 
+  .button-Rejeter-Utilisateur:hover {
+    background-color: #6fe1d4; /* Couleur au survol */
+  }
+}

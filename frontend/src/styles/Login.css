@@ -1,0 +1,375 @@
+/* Base stylée avec fond bleu animé */
+/* Style pour le corps de la page de connexion, occupant toute la hauteur de la fenêtre */
+.login-page__body {
+  min-height: 100vh; /* Hauteur minimale de 100% de la fenêtre */
+  display: flex;
+  justify-content: center; /* Centre horizontalement le contenu */
+  align-items: center; /* Centre verticalement le contenu */
+  background: linear-gradient(-45deg, #1e88e5, #0d47a1, #1976d2, #1565c0); /* Dégradé animé avec plusieurs teintes de bleu */
+  background-size: 400% 400%; /* Taille du dégradé pour permettre l'animation */
+  animation: gradientBG 15s ease infinite; /* Animation du fond avec une durée de 15 secondes */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Polices modernes avec replis */
+  padding: 20px; /* Espacement interne pour éviter le collage aux bords */
+  position: relative;
+  overflow: hidden; /* Cache tout contenu débordant */
+}
+
+/* Animation pour le dégradé du fond */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; } /* Position initiale du dégradé */
+  50% { background-position: 100% 50%; } /* Déplacement vers la droite au milieu de l'animation */
+  100% { background-position: 0% 50%; } /* Retour à la position initiale */
+}
+
+/* Effet de bulles animées */
+/* Pseudo-élément pour créer un effet de bulles en arrière-plan */
+.login-page__body::before {
+  content: ""; /* Contenu vide pour le pseudo-élément */
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0; /* Occupe tout l'espace du parent */
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.1) 0%, transparent 25%), /* Bulle en haut à gauche */
+    radial-gradient(circle at 80% 70%, rgba(255,255,255,0.1) 0%, transparent 25%); /* Bulle en bas à droite */
+  animation: bubbleMove 20s infinite alternate; /* Animation des bulles sur 20 secondes */
+}
+
+/* Animation pour le mouvement des bulles */
+@keyframes bubbleMove {
+  0% { transform: translateY(0) rotate(0deg); } /* Position initiale sans rotation */
+  100% { transform: translateY(-50px) rotate(2deg); } /* Déplacement vers le haut avec légère rotation */
+}
+
+/* Conteneur principal */
+/* Style pour le composant principal de la page de connexion */
+.login-component {
+  width: 100%; /* Largeur complète */
+  width: 620px; /* Largeur fixe pour le conteneur */
+  perspective: 1000px; /* Ajoute une perspective 3D pour l'effet de rotation */
+  z-index: 2; /* Place le contenu au-dessus des éléments de fond */
+}
+
+/* Carte en verre (glassmorphism) */
+/* Style pour la carte de connexion avec effet de verre */
+.login-component__card {
+  background: rgba(255, 255, 255, 0.95); /* Fond blanc semi-transparent */
+  backdrop-filter: blur(12px); /* Effet de flou pour l'aspect verre */
+  border-radius: 20px; /* Bordures arrondies */
+  padding: 40px; /* Espacement interne généreux */
+  box-shadow: 
+    0 15px 35px rgba(0, 0, 0, 0.2), /* Ombre principale */
+    0 5px 15px rgba(0, 0, 0, 0.1); /* Ombre secondaire pour profondeur */
+  transform-style: preserve-3d; /* Conserve les transformations 3D */
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Transition fluide avec courbe d'accélération */
+  border: 1px solid rgba(255, 255, 255, 0.3); /* Bordure légère semi-transparente */
+}
+
+/* Effet au survol de la carte */
+.login-component__card:hover {
+  transform: translateY(-10px) rotateX(5deg); /* Déplacement vers le haut avec légère rotation 3D */
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.25), /* Ombre plus prononcée */
+    0 15px 30px rgba(0, 0, 0, 0.2); /* Ombre secondaire renforcée */
+}
+
+/* Titre */
+/* Style pour le titre de la carte de connexion */
+.login-component__title {
+  color: #1565c0; /* Bleu principal */
+  text-align: center; /* Centrage du texte */
+  margin-bottom: 30px; /* Espacement en bas */
+  font-size: 2.2rem; /* Grande taille de police */
+  font-weight: 700; /* Police grasse */
+  position: relative;
+  letter-spacing: -0.5px; /* Légère réduction de l'espacement des lettres */
+}
+
+/* Ligne décorative sous le titre */
+.login-component__title::after {
+  content: ''; /* Contenu vide pour le pseudo-élément */
+  display: block;
+  width: 80px; /* Largeur fixe */
+  height: 4px; /* Hauteur de la ligne */
+  background: linear-gradient(to right, #2196f3, #64b5f6); /* Dégradé bleu */
+  margin: 15px auto 0; /* Centrage avec espacement en haut */
+  border-radius: 2px; /* Bordures légèrement arrondies */
+  box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3); /* Ombre subtile */
+}
+
+/* Formulaire */
+/* Style pour le formulaire de connexion */
+.login-form {
+  display: flex;
+  flex-direction: column; /* Disposition en colonne */
+  gap: 25px; /* Espacement entre les éléments */
+}
+
+/* Groupes de formulaire */
+/* Conteneur pour chaque champ de formulaire */
+.login-form__group {
+  position: relative; /* Positionnement relatif pour les éléments enfants absolus */
+}
+
+/* Étiquettes des champs */
+.login-form__label {
+  display: block;
+  margin-bottom: 10px; /* Espacement en bas */
+  color: #424242; /* Gris foncé */
+  font-weight: 500; /* Police moyenne */
+  font-size: 0.95rem; /* Taille légèrement réduite */
+  transition: all 0.3s ease; /* Transition fluide pour les interactions */
+}
+
+/* Inputs */
+/* Style pour les champs de saisie */
+.login-form__input {
+  width: 100%; /* Largeur complète */
+  padding: 15px 20px; /* Espacement interne */
+  border: 2px solid #e3f2fd; /* Bordure bleu clair */
+  border-radius: 12px; /* Bordures arrondies */
+  font-size: 1rem; /* Taille de police standard */
+  transition: all 0.3s ease; /* Transition fluide */
+  background-color: #f5f9ff; /* Fond bleu très clair */
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05); /* Ombre interne subtile */
+}
+
+/* Style au focus des champs */
+.login-form__input:focus {
+  border-color: #2196f3; /* Bordure bleue au focus */
+  background-color: white; /* Fond blanc */
+  box-shadow: 
+    0 0 0 3px rgba(33, 150, 243, 0.2), /* Halo bleu clair */
+    inset 0 1px 3px rgba(0, 0, 0, 0.05); /* Ombre interne */
+  outline: none; /* Suppression du contour par défaut */
+}
+
+/* Placeholder des champs */
+.login-form__input::placeholder {
+  color: #9e9e9e; /* Gris clair */
+  opacity: 0.7; /* Transparence */
+}
+
+/* Conteneur mot de passe */
+/* Conteneur pour le champ de mot de passe */
+.login-form__password-container {
+  position: relative; /* Positionnement relatif pour le bouton de bascule */
+}
+
+/* Bouton pour afficher/masquer le mot de passe */
+.login-form__toggle-password {
+  position: absolute;
+  right: 15px; /* Position à droite du champ */
+  top: 50%; /* Centrage vertical */
+  transform: translateY(-50%); /* Ajustement précis du centrage */
+  cursor: pointer; /* Curseur en main */
+  user-select: none; /* Empêche la sélection du texte */
+  color: #757575; /* Gris moyen */
+  font-size: 1.2rem; /* Taille de l'icône */
+  transition: all 0.3s ease; /* Transition fluide */
+  background: rgba(255, 255, 255, 0.7); /* Fond semi-transparent */
+  padding: 5px; /* Espacement interne */
+  border-radius: 50%; /* Forme circulaire */
+  width: 32px; /* Taille fixe */
+  height: 32px;
+  display: flex;
+  align-items: center; /* Centrage vertical */
+  justify-content: center; /* Centrage horizontal */
+}
+
+/* Effet au survol du bouton de bascule */
+.login-form__toggle-password:hover {
+  color: #2196f3; /* Bleu */
+  background: rgba(33, 150, 243, 0.1); /* Fond bleu clair */
+}
+
+/* Bouton principal */
+/* Style pour le bouton de soumission du formulaire */
+.login-form__submit-btn {
+  background: linear-gradient(to right, #2196f3, #1976d2); /* Dégradé bleu */
+  color: white; /* Texte blanc */
+  border: none; /* Pas de bordure */
+  padding: 16px; /* Espacement interne */
+  border-radius: 12px; /* Bordures arrondies */
+  font-size: 1.1rem; /* Taille de police légèrement augmentée */
+  font-weight: 600; /* Police semi-grasse */
+  cursor: pointer; /* Curseur en main */
+  transition: all 0.4s ease; /* Transition fluide */
+  box-shadow: 
+    0 6px 20px rgba(33, 150, 243, 0.3), /* Ombre externe */
+    inset 0 1px 1px rgba(255, 255, 255, 0.2); /* Ombre interne pour effet brillant */
+  position: relative;
+  overflow: hidden; /* Cache les débordements */
+}
+
+/* Effet au survol du bouton */
+.login-form__submit-btn:hover {
+  transform: translateY(-3px); /* Déplacement vers le haut */
+  box-shadow: 
+    0 10px 25px rgba(33, 150, 243, 0.5), /* Ombre plus prononcée */
+    inset 0 1px 1px rgba(255, 255, 255, 0.2); /* Ombre interne inchangée */
+}
+
+/* Effet au clic du bouton */
+.login-form__submit-btn:active {
+  transform: translateY(1px); /* Déplacement vers le bas */
+}
+
+/* Style pour le bouton désactivé */
+.login-form__submit-btn:disabled {
+  background: #bdbdbd; /* Fond gris */
+  cursor: not-allowed; /* Curseur interdit */
+  transform: none; /* Pas de transformation */
+  box-shadow: none; /* Pas d'ombre */
+}
+
+/* Effet de vague sur le bouton */
+.login-form__submit-btn::after {
+  content: ''; /* Contenu vide pour le pseudo-élément */
+  position: absolute;
+  top: -50%;
+  left: -100%;
+  width: 200%;
+  height: 200%; /* Grande taille pour l'effet */
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 45%, /* Début transparent */
+    rgba(255, 255, 255, 0.2) 50%, /* Vague blanche */
+    rgba(255, 255, 255, 0) 55% /* Fin transparent */
+  );
+  transform: rotate(15deg); /* Rotation pour effet dynamique */
+  transition: all 0.7s ease; /* Transition fluide */
+}
+
+/* Déplacement de la vague au survol */
+.login-form__submit-btn:hover::after {
+  left: 100%; /* Déplacement complet vers la droite */
+}
+
+/* Diviseur */
+/* Style pour le diviseur entre les sections du formulaire */
+.login-form__divider {
+  display: flex;
+  align-items: center; /* Centrage vertical */
+  color: #757575; /* Gris moyen */
+  margin: 10px 0; /* Espacement vertical */
+  font-size: 0.9rem; /* Taille réduite */
+}
+
+/* Lignes avant et après le texte du diviseur */
+.login-form__divider::before,
+.login-form__divider::after {
+  content: ''; /* Contenu vide */
+  flex: 1; /* Prend l'espace disponible */
+  border-bottom: 1px solid #e0e0e0; /* Ligne grise claire */
+}
+
+/* Espacement avant le texte */
+.login-form__divider::before {
+  margin-right: 15px; /* Espacement à droite */
+}
+
+/* Espacement après le texte */
+.login-form__divider::after {
+  margin-left: 15px; /* Espacement à gauche */
+}
+
+/* Bouton secondaire */
+/* Style pour le bouton secondaire (ex : inscription) */
+.login-form__secondary-btn {
+  background: white; /* Fond blanc */
+  color: #2196f3; /* Texte bleu */
+  border: 2px solid #2196f3; /* Bordure bleue */
+  padding: 14px; /* Espacement interne */
+  border-radius: 12px; /* Bordures arrondies */
+  font-size: 1rem; /* Taille de police standard */
+  font-weight: 600; /* Police semi-grasse */
+  cursor: pointer; /* Curseur en main */
+  transition: all 0.3s ease; /* Transition fluide */
+}
+
+/* Effet au survol du bouton secondaire */
+.login-form__secondary-btn:hover {
+  background: rgba(33, 150, 243, 0.08); /* Fond bleu clair */
+  transform: translateY(-2px); /* Déplacement vers le haut */
+  box-shadow: 0 4px 8px rgba(33, 150, 243, 0.1); /* Ombre subtile */
+}
+
+/* Lien */
+/* Style pour les liens (ex : mot de passe oublié) */
+.login-form__link {
+  color: #757575; /* Gris moyen */
+  text-align: center; /* Centrage */
+  text-decoration: none; /* Pas de soulignement */
+  font-size: 0.95rem; /* Taille légèrement réduite */
+  transition: color 0.3s ease; /* Transition fluide pour la couleur */
+}
+
+/* Effet au survol du lien */
+.login-form__link:hover {
+  color: #2196f3; /* Bleu */
+  text-decoration: underline; /* Soulignement */
+}
+
+/* Message d'erreur */
+/* Style pour les messages d'erreur */
+.login-form__error-message {
+  color: #d32f2f; /* Rouge */
+  background: #ffebee; /* Fond rouge clair */
+  padding: 14px; /* Espacement interne */
+  border-radius: 8px; /* Bordures arrondies */
+  text-align: center; /* Centrage */
+  font-size: 0.95rem; /* Taille légèrement réduite */
+  border-left: 4px solid #f44336; /* Bordure gauche rouge */
+  animation: shake 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; /* Animation de secousse */
+  transform: translate3d(0, 0, 0); /* Base pour transformations 3D */
+  backface-visibility: hidden; /* Évite les artefacts de rendu */
+  perspective: 1000px; /* Perspective pour effet 3D */
+}
+
+/* Animation de secousse pour les messages d'erreur */
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); } /* Petits déplacements latéraux */
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+/* Effet de vague au bas de la carte */
+/* Pseudo-élément pour effet d'ombre animée sous la carte */
+.login-component__card::after {
+  content: ''; /* Contenu vide */
+  position: absolute;
+  bottom: -15px; /* Position sous la carte */
+  left: 5%;
+  width: 90%; /* Largeur presque complète */
+  height: 30px; /* Hauteur de l'effet */
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.15) 0%, transparent 80%); /* Dégradé radial pour ombre */
+  z-index: -1; /* Derrière la carte */
+  filter: blur(8px); /* Flou pour effet doux */
+  animation: waveAnimation 3s ease-in-out infinite alternate; /* Animation de vague */
+}
+
+/* Animation pour l'effet de vague */
+@keyframes waveAnimation {
+  0% { transform: translateY(0) scaleX(1); } /* Position initiale */
+  100% { transform: translateY(5px) scaleX(0.95); } /* Déplacement vers le bas avec léger rétrécissement */
+}
+
+/* Responsive */
+/* Styles pour les écrans jusqu'à 480px */
+@media (max-width: 480px) {
+  .login-component__card {
+    padding: 30px 20px; /* Réduction de l'espacement interne */
+    border-radius: 16px; /* Bordures légèrement moins arrondies */
+  }
+  
+  .login-component__title {
+    font-size: 1.8rem; /* Réduction de la taille du titre */
+  }
+  
+  .login-form__input {
+    padding: 12px 16px; /* Réduction de l'espacement interne des champs */
+  }
+}
